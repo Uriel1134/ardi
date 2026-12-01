@@ -1,13 +1,25 @@
 {
   "name": "ardi-du-patrimoine",
-  "version": "1.0.0",
-  "description": "Site internet officiel vitrine et catalogue de projets de ARDI DU PATRIMOINE",
-  "main": "server.js",
-  "type": "commonjs",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site institutionnel ARDI du Patrimoine (Next.js, export statique pour Cloudflare Pages)",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out"
   },
-  "author": "ARDI DU PATRIMOINE",
-  "license": "ISC"
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
 }

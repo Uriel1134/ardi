@@ -1,6 +1,12 @@
 # Données locales (messages de contact : informations personnelles)
-data/*.db
-data/*.db-journal
+**/data/*.db
+**/data/*.db-journal
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
 
 # Dépendances et fichiers système
 node_modules/
