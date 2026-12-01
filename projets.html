@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets — ARDI du Patrimoine</title>
+  <meta name="description" content="Registre des projets d'ARDI du Patrimoine : ouvrages livrés, chantiers en cours, études et projets à venir au Bénin.">
+  <meta name="theme-color" content="#0c3f5c">
+  <link rel="icon" type="image/png" href="assets/images/logo-color.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=sessionStorage.getItem('ardi.pt');if(t){sessionStorage.removeItem('ardi.pt');d.classList.add('pt-enter');d.setAttribute('data-pt',t);}}catch(e){}})();</script>
+</head>
+<body data-page="projets">
+  <main id="main">
+
+    <header class="sheet-head">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Accueil</a> / Planche 03</p>
+        <div class="sheet-head__grid">
+          <div>
+            <h1 class="sheet-head__title">Registre des projets.</h1>
+            <p class="lede">Ce que nous avons construit, ce qui sort de terre, ce qui se dessine.</p>
+          </div>
+          <span class="sheet-head__num" aria-hidden="true">03</span>
+        </div>
+        <dl class="sheet-strip">
+          <div><dt>Au registre</dt><dd><span data-count="projects">—</span> projets</dd></div>
+          <div><dt>Affichés</dt><dd><span data-count="filtered">—</span></dd></div>
+          <div><dt>Domaines</dt><dd>Pôles A — D</dd></div>
+          <div><dt>Mise à jour</dt><dd>En continu</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" id="statusTabs">
+            <button class="tab is-active" data-status="Tous" role="tab" aria-selected="true">Tous<sup></sup></button>
+            <button class="tab" data-status="Réalisé" role="tab" aria-selected="false">Livrés<sup></sup></button>
+            <button class="tab" data-status="En cours d'exécution" role="tab" aria-selected="false">En chantier<sup></sup></button>
+            <button class="tab" data-status="En étude" role="tab" aria-selected="false">En étude<sup></sup></button>
+            <button class="tab" data-status="À venir" role="tab" aria-selected="false">À venir<sup></sup></button>
+          </div>
+          <div class="toolbar__tools">
+            <label class="field-inline"><span class="sr-only">Domaine</span><select id="filterCategory"><option value="Toutes">Tous les domaines</option></select></label>
+            <label class="field-inline"><span class="sr-only">Localisation</span><select id="filterLocation"><option value="Toutes">Toutes les villes</option></select></label>
+            <label class="field-inline field-inline--search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+              <span class="sr-only">Rechercher</span>
+              <input type="search" id="projectSearchInput" placeholder="Projet, client, ville…">
+            </label>
+            <div class="view-toggle" role="group" aria-label="Affichage">
+              <button class="is-active" data-view="grid" aria-label="Vue grille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
+              <button data-view="list" aria-label="Vue liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div id="projectsGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="brief brief--compact">
+      <div class="wrap brief__inner">
+        <div>
+          <p class="mono">Votre projet pourrait rejoindre ce registre</p>
+          <h2>Racontez-nous ce que vous voulez bâtir, rénover ou faire expertiser.</h2>
+        </div>
+        <a class="btn btn--navy" href="contact.html">Démarrer un projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </section>
+
+    <nav class="sheet-nav" data-sheet-nav aria-label="Planches voisines"></nav>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js?v=6"></script>
+</body>
+</html>

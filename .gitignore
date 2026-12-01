@@ -1,0 +1,15 @@
+# Données locales (messages de contact : informations personnelles)
+data/*.db
+data/*.db-journal
+
+# Dépendances et fichiers système
+node_modules/
+.env
+.DS_Store
+Thumbs.db
+.claude/
+
+# Documents internes (ne pas publier sur Cloudflare Pages)
+*.pdf
+_archive/
+MAJ Logo*.png

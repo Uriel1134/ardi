@@ -1,0 +1,13 @@
+{
+  "name": "ardi-du-patrimoine",
+  "version": "1.0.0",
+  "description": "Site internet officiel vitrine et catalogue de projets de ARDI DU PATRIMOINE",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "author": "ARDI DU PATRIMOINE",
+  "license": "ISC"
+}

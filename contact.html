@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — ARDI du Patrimoine</title>
+  <meta name="description" content="Contactez ARDI du Patrimoine à Sékandji (Bénin) : demande d'étude, de devis ou d'expertise. Réponse sous 24 heures ouvrées.">
+  <meta name="theme-color" content="#0c3f5c">
+  <link rel="icon" type="image/png" href="assets/images/logo-color.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=sessionStorage.getItem('ardi.pt');if(t){sessionStorage.removeItem('ardi.pt');d.classList.add('pt-enter');d.setAttribute('data-pt',t);}}catch(e){}})();</script>
+</head>
+<body data-page="contact">
+  <main id="main">
+
+    <header class="sheet-head">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html">Accueil</a> / Planche 06</p>
+        <div class="sheet-head__grid">
+          <div>
+            <h1 class="sheet-head__title">Parlons <em>de votre ouvrage.</em></h1>
+            <p class="lede">Décrivez votre besoin, joignez vos plans ou quelques photos. Un ingénieur revient vers vous sous 24&nbsp;heures ouvrées.</p>
+          </div>
+          <span class="sheet-head__num" aria-hidden="true">06</span>
+        </div>
+        <dl class="sheet-strip">
+          <div><dt>Délai de réponse</dt><dd>24 h ouvrées</dd></div>
+          <div><dt>Semaine</dt><dd>08h00 – 18h30</dd></div>
+          <div><dt>Samedi</dt><dd>09h00 – 14h00</dd></div>
+          <div><dt>Devis</dt><dd>Sans engagement</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="section contact contact-page">
+      <div class="wrap">
+        <div class="contact__grid">
+          <aside class="contact__info on-dark">
+            <dl><div class="c-line c-line--big"><dt>Téléphone</dt><dd><a href="tel:+22996436850" class="dynamic-phone">+229 96 43 68 50<br>+229 69 05 38 64</a></dd></div></dl>
+            <dl><div class="c-line"><dt>Courriel</dt><dd><a href="mailto:ardidupatrimoine@gmail.com" class="dynamic-email">ardidupatrimoine@gmail.com</a></dd></div></dl>
+            <dl><div class="c-line"><dt>Siège</dt><dd class="dynamic-address">Sékandji Maison / EHOUMI C/449, République du Bénin</dd></div></dl>
+            <dl><div class="c-line"><dt>Horaires</dt><dd>Lun. – Ven. 08h00 – 18h30<br>Sam. 09h00 – 14h00</dd></div></dl>
+            <div class="contact__map">
+              <iframe title="Plan d'accès — Sékandji" src="https://maps.google.com/maps?q=S%C3%A9kandji%2C%20Benin&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </aside>
+
+          <div class="contact__form">
+            <form id="pageContactForm" novalidate>
+              <div class="form-grid">
+                <fieldset class="f f--full">
+                  <legend>Votre besoin</legend>
+                  <div class="chips">
+                    <label class="chip"><input type="radio" name="service" value="Études Techniques & Ingénierie" checked><span>Étude &amp; conception</span></label>
+                    <label class="chip"><input type="radio" name="service" value="Construction & Travaux"><span>Construction</span></label>
+                    <label class="chip"><input type="radio" name="service" value="Expertise & Diagnostic Immobilier"><span>Expertise / diagnostic</span></label>
+                    <label class="chip"><input type="radio" name="service" value="Gestion & Valorisation du Patrimoine"><span>Gestion de patrimoine</span></label>
+                    <label class="chip"><input type="radio" name="service" value="Autre demande"><span>Autre</span></label>
+                  </div>
+                </fieldset>
+                <div class="f"><label for="c-name">Nom et prénom *</label><input id="c-name" type="text" name="name" required autocomplete="name"></div>
+                <div class="f"><label for="c-company">Société</label><input id="c-company" type="text" name="company" autocomplete="organization" placeholder="Facultatif"></div>
+                <div class="f"><label for="c-phone">Téléphone *</label><input id="c-phone" type="tel" name="phone" required autocomplete="tel" placeholder="+229"></div>
+                <div class="f"><label for="c-email">Courriel *</label><input id="c-email" type="email" name="email" required autocomplete="email"></div>
+                <div class="f f--full"><label for="c-subject">Objet *</label><input id="c-subject" type="text" name="subject" required placeholder="Ex. villa R+1 à Calavi, fissures sur un mur porteur…"></div>
+                <div class="f f--full"><label for="c-message">Description *</label><textarea id="c-message" name="message" required rows="4" placeholder="Surface, commune, état actuel, délai souhaité…"></textarea></div>
+                <div class="f f--full">
+                  <span class="mono" style="font-size:.7rem;color:var(--slate)">Pièce jointe</span>
+                  <label class="drop" id="dropZone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>
+                    <span id="dropLabel"><b>Ajouter des plans ou des photos</b> — PDF, DWG, JPG, 20 Mo max.</span>
+                    <input type="file" name="attachment" id="pageFileAttachment">
+                  </label>
+                </div>
+              </div>
+              <div class="form-foot">
+                <small>Vos informations servent uniquement à répondre à votre demande.</small>
+                <button type="submit" class="btn btn--gold">Envoyer la demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+              </div>
+            </form>
+            <div class="form-done" data-done></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="sheet-nav" data-sheet-nav aria-label="Planches voisines" style="margin-top:clamp(4rem,8vw,6rem)"></nav>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js?v=6"></script>
+</body>
+</html>

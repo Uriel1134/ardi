@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Administration | ARDI DU PATRIMOINE</title>
+  
+  <link rel="icon" type="image/png" href="assets/images/logo-color.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    body {
+      background-color: #f1f5f9;
+      display: flex;
+      min-height: 100vh;
+      color: #1e293b;
+    }
+    .admin-layout {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+    .admin-sidebar {
+      width: 280px;
+      background-color: var(--color-primary-dark);
+      color: #cbd5e1;
+      padding: 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .admin-sidebar-header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.5rem;
+    }
+    .admin-sidebar-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex-grow: 1;
+    }
+    .admin-tab-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition-fast);
+    }
+    .admin-tab-btn:hover, .admin-tab-btn.active {
+      background-color: rgba(218, 175, 8, 0.15);
+      color: var(--color-gold);
+    }
+    .admin-main {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      height: 100vh;
+    }
+    .admin-topbar {
+      background-color: var(--color-white);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .admin-content-area {
+      padding: 2rem;
+      flex-grow: 1;
+    }
+    .admin-tab-pane {
+      display: none;
+    }
+    .admin-tab-pane.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .kpi-card {
+      background-color: var(--color-white);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--color-primary);
+    }
+    .kpi-card.gold { border-left-color: var(--color-gold); }
+    .kpi-card.green { border-left-color: var(--status-realise); }
+    .kpi-card.blue { border-left-color: var(--status-encours); }
+    .kpi-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+    .kpi-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+    .admin-card {
+      background-color: var(--color-white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+    .admin-card-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fafafa;
+    }
+    .admin-card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+    .admin-table-wrapper {
+      overflow-x: auto;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    .admin-table th {
+      background-color: #f8fafc;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      border-bottom: 2px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .admin-table td {
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    .admin-table tr:hover {
+      background-color: #f8fafc;
+    }
+    .status-chip {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .status-nouveau { background-color: #fef08a; color: #854d0e; }
+    .status-en-cours { background-color: #bae6fd; color: #0369a1; }
+    .status-en-cours-d-exécution { background-color: #bae6fd; color: #0369a1; }
+    .status-en-cours-d-execution { background-color: #bae6fd; color: #0369a1; }
+    .status-traité, .status-traite, .status-réalisé, .status-realise { background-color: #bbf7d0; color: #15803d; }
+    .status-en-étude, .status-en-etude { background-color: #fef3c7; color: #b45309; }
+    .status-à-venir, .status-a-venir { background-color: #ede9fe; color: #6d28d9; }
+    .btn-action {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+    .btn-action:hover { background-color: #e2e8f0; }
+    .btn-action.delete:hover { background-color: #fee2e2; border-color: #ef4444; color: #dc2626; }
+    .btn-action.whatsapp { background-color: #25d366; color: white; border-color: #25d366; }
+    .status-select {
+      padding: 0.3rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.8rem;
+      background: white;
+    }
+    /* LOGIN OVERLAY */
+    .admin-login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(7, 38, 56, 0.95), rgba(12, 63, 92, 0.98));
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .login-box {
+      background: white;
+      padding: 2.5rem;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow-xl);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÉCRAN D'AUTHENTIFICATION ADMINISTRATEUR -->
+  <div id="adminLoginOverlay" class="admin-login-overlay">
+    <div class="login-box">
+      <img src="assets/images/logo-color.png" alt="ARDI Logo" style="height: 55px; margin: 0 auto 1.5rem auto;">
+      <h2 style="font-size: 1.35rem; color: var(--color-primary); font-weight: 800; margin-bottom: 0.25rem;">Espace Administration</h2>
+      <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 1.75rem;">Gestion autonome des réalisations et demandes de devis</p>
+
+      <div id="adminLoginError" style="display: none; padding: 0.75rem; background: #fee2e2; color: #dc2626; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1rem;"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group" style="text-align: left; margin-bottom: 1rem;">
+          <label class="form-label">Identifiant</label>
+          <input type="text" id="adminUsername" required class="form-input" placeholder="Identifiant" autocomplete="username">
+        </div>
+        <div class="form-group" style="text-align: left; margin-bottom: 1.5rem;">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" id="adminPassword" required class="form-input" placeholder="Mot de passe" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%; padding: 0.8rem;">
+          <span>Se Connecter au Tableau de Bord</span>
+        </button>
+      </form>
+      <div style="margin-top: 1rem;">
+        <a href="index.html" style="font-size: 0.85rem; color: var(--color-primary); font-weight: 600;">← Retour au site public</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION D'ADMINISTRATION -->
+  <div class="admin-layout">
+    <!-- BARRE LATÉRALE -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <img src="assets/images/logo-white.png" alt="ARDI Logo" style="height: 42px; margin-bottom: 0.75rem;">
+        <div style="font-size: 0.75rem; color: var(--color-gold); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Tableau de Bord Officiel</div>
+      </div>
+
+      <ul class="admin-sidebar-nav">
+        <li>
+          <button class="admin-tab-btn active" data-tab="tab-dashboard">
+            <span>📊</span> Vue d'ensemble
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="tab-projects">
+            <span>🏗️</span> Gestion des Projets
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="tab-messages">
+            <span>✉️</span> Demandes de Devis
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="tab-news">
+            <span>📰</span> Actualités & Chantiers
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="tab-settings">
+            <span>⚙️</span> Paramètres Entreprise
+          </button>
+        </li>
+        <li>
+          <button class="admin-tab-btn" data-tab="tab-backup">
+            <span>💾</span> Sauvegarde & Export
+          </button>
+        </li>
+      </ul>
+
+      <div style="margin-top: auto; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+        <a href="index.html" target="_blank" class="admin-tab-btn" style="color: white; margin-bottom: 0.5rem;">
+          <span>🌐</span> Voir le site public
+        </a>
+        <button id="adminLogoutBtn" class="admin-tab-btn" style="color: #f87171;">
+          <span>🚪</span> Déconnexion
+        </button>
+      </div>
+    </aside>
+
+    <!-- ZONE PRINCIPALE -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-primary);">Panneau de Gestion des Contenus</h1>
+          <span style="font-size: 0.8rem; color: #64748b;">ARDI DU PATRIMOINE · Session Administrateur Active</span>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+          <button class="btn btn-gold btn-sm" onclick="openNewProjectModal()">
+            <span>+ Nouveau Projet</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="admin-content-area">
+        
+        <!-- ONGLET 1 : DASHBOARD -->
+        <section id="tab-dashboard" class="admin-tab-pane active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-title">Total des Projets</div>
+              <div class="kpi-val" id="statTotalProjects">0</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="kpi-title">Projets Réalisés</div>
+              <div class="kpi-val" id="statRealisedProjects">0</div>
+            </div>
+            <div class="kpi-card blue">
+              <div class="kpi-title">En cours d'exécution</div>
+              <div class="kpi-val" id="statOngoingProjects">0</div>
+            </div>
+            <div class="kpi-card gold">
+              <div class="kpi-title">Nouvelles Demandes Devis</div>
+              <div class="kpi-val" id="statNewMessages">0</div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Dernières Demandes de Devis & Contacts</h3>
+              <button class="btn btn-outline-primary btn-sm" onclick="document.querySelector('[data-tab=tab-messages]').click()">Voir tout</button>
+            </div>
+            <div id="dashboardRecentMessages" style="padding: 0.5rem 1rem;">
+              <!-- Rendu dynamique -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ONGLET 2 : PROJETS -->
+        <section id="tab-projects" class="admin-tab-pane">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Catalogue des Projets & Réalisations</h3>
+              <div style="display: flex; gap: 1rem; align-items: center;">
+                <input type="text" id="adminProjectSearch" placeholder="Filtrer un projet..." class="form-input" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; width: 220px;">
+                <button class="btn btn-gold btn-sm" onclick="openNewProjectModal()">+ Ajouter un projet</button>
+              </div>
+            </div>
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Nom du Projet</th>
+                    <th>Domaine</th>
+                    <th>Localisation</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="projectsTableBody">
+                  <!-- Rendu dynamique -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ONGLET 3 : MESSAGES / DEVIS -->
+        <section id="tab-messages" class="admin-tab-pane">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Demandes de Devis et Prises de Contact</h3>
+              <span style="font-size: 0.85rem; color: #64748b;">Consultez et répondez immédiatement par Email ou WhatsApp</span>
+            </div>
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Client / Prospect</th>
+                    <th>Contact</th>
+                    <th>Prestation</th>
+                    <th>Détails</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="messagesTableBody">
+                  <!-- Rendu dynamique -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ONGLET 4 : ACTUALITÉS -->
+        <section id="tab-news" class="admin-tab-pane">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Actualités, Visites de Chantier & Conseils</h3>
+              <button class="btn btn-gold btn-sm" onclick="openNewNewsModal()">+ Publier une actualité</button>
+            </div>
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Titre</th>
+                    <th>Catégorie</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="newsTableBody">
+                  <!-- Rendu dynamique -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ONGLET 5 : PARAMÈTRES ENTREPRISE -->
+        <section id="tab-settings" class="admin-tab-pane">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Coordonnées et Textes de l'Entreprise</h3>
+            </div>
+            <div style="padding: 2rem;">
+              <form onsubmit="saveCompanySettings(event)">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label">Raison Sociale</label>
+                    <input type="text" id="settingsCompanyName" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Slogan Officiel</label>
+                    <input type="text" id="settingsCompanySlogan" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Téléphone Principal (WhatsApp)</label>
+                    <input type="text" id="settingsCompanyPhone1" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Téléphone Secondaire</label>
+                    <input type="text" id="settingsCompanyPhone2" class="form-input">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Courriel Professionnel</label>
+                    <input type="email" id="settingsCompanyEmail" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Adresse Physique (Siège)</label>
+                    <input type="text" id="settingsCompanyAddress" class="form-input" required>
+                  </div>
+                  <div class="form-group full-width" style="margin-top: 1rem;">
+                    <button type="submit" class="btn btn-gold">
+                      <span>Enregistrer les modifications</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ONGLET 6 : SAUVEGARDE & EXPORT -->
+        <section id="tab-backup" class="admin-tab-pane">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h3 class="admin-card-title">Sauvegarde & Restauration des Données</h3>
+            </div>
+            <div style="padding: 2rem;">
+              <p style="color: #4B5A6B; margin-bottom: 1.5rem; line-height: 1.6;">
+                Exportez à tout moment l'intégralité de vos projets, actualités et messages sous forme de fichier JSON sécurisé, ou restaurez une précédente sauvegarde en cas de migration.
+              </p>
+              <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                <div>
+                  <button id="exportBackupBtn" class="btn btn-primary">
+                    <span>💾 Télécharger une sauvegarde (JSON)</span>
+                  </button>
+                </div>
+                <div>
+                  <label class="btn btn-outline-primary" style="cursor: pointer;">
+                    <span>📂 Restaurer un fichier JSON</span>
+                    <input type="file" id="importBackupInput" accept=".json" style="display: none;">
+                  </label>
+                </div>
+                <div>
+                  <button id="resetFactoryBtn" class="btn btn-action delete" style="padding: 0.75rem 1.25rem;">
+                    <span>⚠️ Réinitialiser aux données d'usine</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALE D'ÉDITION PROJET -->
+  <div id="projectEditModal" class="modal-overlay">
+    <div class="modal-container">
+      <button class="modal-close-btn" onclick="document.getElementById('projectEditModal').classList.remove('active')">✕</button>
+      <div style="padding: 2rem;">
+        <h3 id="projectFormModalTitle" style="font-size: 1.4rem; color: var(--color-primary); font-weight: 800; margin-bottom: 1.5rem;">Édition Projet</h3>
+        <form onsubmit="saveProjectForm(event)">
+          <input type="hidden" id="editProjectId">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">Titre du Projet *</label>
+              <input type="text" id="projFormTitle" required class="form-input" placeholder="Ex: Résidence Moderne Les Palmiers (R+3)">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Domaine d'intervention *</label>
+              <select id="projFormCategory" required class="form-select">
+                <option value="Études Techniques & Ingénierie">Études Techniques & Ingénierie</option>
+                <option value="Construction & Travaux">Construction & Travaux</option>
+                <option value="Expertise & Diagnostic Immobilier">Expertise & Diagnostic Immobilier</option>
+                <option value="Gestion & Valorisation du Patrimoine">Gestion & Valorisation du Patrimoine</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Statut du Projet *</label>
+              <select id="projFormStatus" required class="form-select">
+                <option value="Réalisé">Réalisé</option>
+                <option value="En cours d'exécution">En cours d'exécution</option>
+                <option value="En étude">En étude</option>
+                <option value="À venir">À venir</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Localisation Géographique *</label>
+              <input type="text" id="projFormLocation" required class="form-input" placeholder="Ex: Cotonou - Haie Vive">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Maître d'ouvrage / Client</label>
+              <input type="text" id="projFormClient" class="form-input" placeholder="Ex: SCI Immobilière du Golfe">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">URL de l'image de couverture</label>
+              <input type="url" id="projFormCover" class="form-input" placeholder="https://images.unsplash.com/...">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description Courte (Affichée sur la carte) *</label>
+              <textarea id="projFormShortDesc" required rows="2" class="form-textarea"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description Complète (Fiche Détaillée)</label>
+              <textarea id="projFormFullDesc" rows="4" class="form-textarea"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Résultats & Impact</label>
+              <input type="text" id="projFormResults" class="form-input" placeholder="Ex: Ouvrage livré avec 2 semaines d'avance, zéro réserve.">
+            </div>
+            <div class="form-group full-width" style="margin-top: 1rem;">
+              <button type="submit" class="btn btn-gold" style="width: 100%; padding: 0.85rem;">
+                <span>Enregistrer le projet</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE D'ÉDITION ACTUALITÉ -->
+  <div id="newsEditModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 650px;">
+      <button class="modal-close-btn" onclick="document.getElementById('newsEditModal').classList.remove('active')">✕</button>
+      <div style="padding: 2rem;">
+        <h3 id="newsFormModalTitle" style="font-size: 1.4rem; color: var(--color-primary); font-weight: 800; margin-bottom: 1.5rem;">Édition Actualité</h3>
+        <form onsubmit="saveNewsForm(event)">
+          <input type="hidden" id="editNewsId">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">Titre de l'Article *</label>
+              <input type="text" id="newsFormTitle" required class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Catégorie *</label>
+              <select id="newsFormCategory" required class="form-select">
+                <option value="Conseils Techniques">Conseils Techniques</option>
+                <option value="Visite de Chantier">Visite de Chantier</option>
+                <option value="Gestion de Patrimoine">Gestion de Patrimoine</option>
+                <option value="Événement">Événement</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">URL Image</label>
+              <input type="url" id="newsFormImage" class="form-input">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Résumé Court *</label>
+              <textarea id="newsFormSummary" required rows="2" class="form-textarea"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Contenu de l'article *</label>
+              <textarea id="newsFormContent" required rows="5" class="form-textarea"></textarea>
+            </div>
+            <div class="form-group full-width" style="margin-top: 1rem;">
+              <button type="submit" class="btn btn-gold" style="width: 100%; padding: 0.85rem;">
+                <span>Enregistrer l'actualité</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
