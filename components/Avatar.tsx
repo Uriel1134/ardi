@@ -1,6 +1,7 @@
 /**
- * Avatars de l'équipe : une planche quadrillée bleu nuit et un pictogramme au trait par métier.
- * Remplacent les photos de banque d'images en attendant de vrais portraits de l'équipe.
+ * Avatars illustrés de l'équipe (bustes en illustration plate, aux couleurs du site),
+ * sur fond de planche quadrillée. Remplacent les photos de banque d'images
+ * en attendant de vrais portraits de l'équipe.
  */
 export type AvatarKind = 'direction' | 'etudes' | 'travaux' | 'diagnostic';
 
@@ -11,66 +12,143 @@ const META: Record<AvatarKind, { code: string; label: string }> = {
   diagnostic: { code: 'DX', label: 'Diagnostic' },
 };
 
-function Drawing({ kind }: { kind: AvatarKind }) {
+const C = {
+  navy: '#0c3f5c',
+  navyDark: '#082c41',
+  ink: '#061e2c',
+  gold: '#daaf08',
+  goldDark: '#b8930a',
+  white: '#f5f4f0',
+  slate: '#4b5a6b',
+  hair: '#1a1210',
+};
+
+/** Tête, cou et visage communs ; seules la teinte et l'expression varient. */
+function Face({ skin, shade, smile = true }: { skin: string; shade: string; smile?: boolean }) {
+  return (
+    <>
+      {/* Oreilles */}
+      <ellipse cx="38" cy="72" rx="4.5" ry="6.5" fill={shade} />
+      <ellipse cx="82" cy="72" rx="4.5" ry="6.5" fill={shade} />
+      {/* Visage */}
+      <ellipse cx="60" cy="70" rx="22" ry="26" fill={skin} />
+      {/* Yeux, sourcils, nez, bouche */}
+      <ellipse cx="51.5" cy="71" rx="2.2" ry="2.6" fill={C.ink} />
+      <ellipse cx="68.5" cy="71" rx="2.2" ry="2.6" fill={C.ink} />
+      <path d="M46.5 64.5q5-3 10 0M63.5 64.5q5-3 10 0" stroke={C.ink} strokeWidth="2" strokeLinecap="round" fill="none" />
+      <path d="M58 76q2 4 4 0" stroke={shade} strokeWidth="2" strokeLinecap="round" fill="none" />
+      {smile ? (
+        <path d="M52.5 84q7.5 6 15 0" stroke={C.ink} strokeWidth="2.2" strokeLinecap="round" fill="none" />
+      ) : (
+        <path d="M54 85.5h12" stroke={C.ink} strokeWidth="2.2" strokeLinecap="round" />
+      )}
+    </>
+  );
+}
+
+function Figure({ kind }: { kind: AvatarKind }) {
   switch (kind) {
-    // Façade d'immeuble en élévation
+    /* Direction générale : costume, cravate dorée, lunettes */
     case 'direction':
       return (
         <>
-          <path d="M14 100h92" />
-          <rect x="36" y="24" width="48" height="76" />
-          <path d="M36 38h48M36 52h48M36 66h48M36 80h48" opacity=".35" />
-          {[30, 44, 58, 72].map((y) => (
-            <g key={y}>
-              <rect x="42" y={y - 3} width="8" height="6" />
-              <rect x="56" y={y - 3} width="8" height="6" />
-              <rect x="70" y={y - 3} width="8" height="6" />
-            </g>
-          ))}
-          <rect x="54" y="86" width="12" height="14" className="av-gold" />
-          <path d="M60 24V12" />
-          <path d="M60 12h12l-3 4 3 4H60" className="av-gold" />
+          <path d="M49 98h22v26H49z" fill="#663d24" />
+          <path d="M14 160c0-28 18-42 46-42s46 14 46 42Z" fill={C.navy} />
+          <path d="M48 118l12 24 12-24Z" fill={C.white} />
+          <path d="M57 124h6l2 6-5 22-5-22Z" fill={C.gold} />
+          <path d="M48 118l-10 6 14 30 6-12ZM72 118l10 6-14 30-6-12Z" fill={C.navyDark} />
+          <g transform="translate(0 12)">
+          <Face skin="#7a4b2e" shade="#663d24" />
+          {/* Cheveux courts */}
+          <path d="M37.5 66c-1-17 9.5-25 22.5-25s23.5 8 22.5 25c-3-9-10-13-22.5-13S40.5 57 37.5 66Z" fill={C.hair} />
+          {/* Lunettes */}
+          <g stroke={C.ink} strokeWidth="1.8" fill="none">
+            <rect x="44" y="65.5" width="14" height="11" rx="3" />
+            <rect x="62" y="65.5" width="14" height="11" rx="3" />
+            <path d="M58 70h4M44 69l-5-1M76 69l5-1" />
+          </g>
+          </g>
         </>
       );
-    // Équerre et compas
+
+    /* Bureau d'études : chignon, lunettes rondes, veste ardoise */
     case 'etudes':
       return (
         <>
-          <path d="M22 98V42l56 56Z" />
-          <path d="M31 89V64l25 25Z" className="av-gold" />
-          <path d="M22 54h5M22 66h5M22 78h5M34 98v-5M46 98v-5M58 98v-5" opacity=".6" />
-          <circle cx="82" cy="24" r="4.5" />
-          <path d="M82 28.5 70 92M82 28.5 96 90" />
-          <path d="M73 66q9 6 19 0" className="av-gold" />
-          <path d="M96 90l-1.5 6M70 92l-1 5" />
+          <path d="M49 98h22v26H49z" fill="#4d2e1a" />
+          <path d="M14 160c0-28 18-42 46-42s46 14 46 42Z" fill={C.slate} />
+          <path d="M47 118c3 10 7 16 13 16s10-6 13-16Z" fill={C.white} />
+          <path d="M47 118l-9 6 12 36h4ZM73 118l9 6-12 36h-4Z" fill="#3d4a59" />
+          <circle cx="60" cy="146" r="2" fill={C.gold} />
+          <g transform="translate(0 12)">
+          {/* Chignon et cheveux tirés */}
+          <circle cx="60" cy="38" r="11" fill={C.hair} />
+          <Face skin="#5c3720" shade="#4d2e1a" />
+          <path d="M37 70c-2-19 9-28 23-28s25 9 23 28c-3-11-11-17-23-17s-20 6-23 17Z" fill={C.hair} />
+          {/* Boucles d'oreilles */}
+          <circle cx="37.5" cy="80" r="2" fill={C.gold} />
+          <circle cx="82.5" cy="80" r="2" fill={C.gold} />
+          {/* Lunettes rondes */}
+          <g stroke={C.gold} strokeWidth="1.8" fill="none">
+            <circle cx="51.5" cy="71" r="6.5" />
+            <circle cx="68.5" cy="71" r="6.5" />
+            <path d="M58 70.5h4" />
+          </g>
+          </g>
         </>
       );
-    // Casque de chantier
+
+    /* Travaux : casque, gilet haute visibilité, barbe courte */
     case 'travaux':
       return (
         <>
-          {/* Calotte */}
-          <path d="M30 76c0-25 13-40 30-40s30 15 30 40" />
-          {/* Nervure centrale et arêtes */}
-          <path d="M54 37.5c-2 12-2 26-1 38.5M66 37.5c2 12 2 26 1 38.5" className="av-gold" />
-          {/* Visière avant, courbée */}
-          <path d="M14 76h92c0 5-4 8-10 8H24c-6 0-10-3-10-8Z" />
-          {/* Bandeau intérieur */}
-          <path d="M34 84c3 6 9 9 26 9s23-3 26-9" opacity=".45" />
-          {/* Fixation de lampe */}
-          <rect x="55" y="54" width="10" height="7" rx="1.5" className="av-gold" />
+          <path d="M49 98h22v26H49z" fill="#58351e" />
+          <path d="M14 160c0-28 18-42 46-42s46 14 46 42Z" fill={C.navyDark} />
+          {/* Gilet haute visibilité */}
+          <path d="M24 160c0-22 10-34 26-39l6 39ZM96 160c0-22-10-34-26-39l-6 39Z" fill={C.gold} />
+          <path d="M27 140h25M68 140h25M25 150h28M67 150h28" stroke={C.white} strokeWidth="3" />
+          <path d="M52 119l8 10 8-10" stroke={C.white} strokeWidth="2.5" fill="none" />
+          <g transform="translate(0 12)">
+          <Face skin="#6b4226" shade="#58351e" />
+          {/* Barbe courte */}
+          <path d="M39 76c1 14 9 22 21 22s20-8 21-22c-2 6-6 9-9 9-3-3-7-4-12-4s-9 1-12 4c-3 0-7-3-9-9Z" fill={C.hair} opacity=".92" />
+          <path d="M52.5 86.5q7.5 4.5 15 0" stroke="#e9d9c8" strokeWidth="2" strokeLinecap="round" fill="none" />
+          {/* Casque de chantier */}
+          <path d="M35 58c0-17 11-27 25-27s25 10 25 27Z" fill={C.white} />
+          <path d="M56 31.5c-1 8-1 18 0 26.5M64 31.5c1 8 1 18 0 26.5" stroke={C.goldDark} strokeWidth="2.5" fill="none" />
+          <path d="M29 57h62c0 4-3 6-7 6H36c-4 0-7-2-7-6Z" fill="#dcdad3" />
+          </g>
         </>
       );
-    // Loupe sur mur fissuré
+
+    /* Diagnostic : cheveux naturels, polo avec badge, lunettes de protection relevées */
     case 'diagnostic':
       return (
         <>
-          <rect x="18" y="22" width="64" height="64" />
-          <path d="M18 38h64M18 54h64M18 70h64M34 22v16M58 22v16M26 38v16M50 38v16M74 38v16M34 54v16M58 54v16M26 70v16M50 70v16M74 70v16" opacity=".3" />
-          <path d="M50 22l-6 14 9 10-7 13 9 11-4 16" className="av-gold" />
-          <circle cx="76" cy="72" r="17" style={{ fill: 'var(--navy-ink)' }} />
-          <path d="M88 84l14 14" strokeWidth={5} strokeLinecap="round" />
-          <path d="M68 66q6-6 13 0" opacity=".6" />
+          <path d="M49 98h22v26H49z" fill="#744a30" />
+          <path d="M14 160c0-28 18-42 46-42s46 14 46 42Z" fill={C.navy} />
+          <path d="M45 119l15 13 15-13-3-3H48Z" fill={C.gold} />
+          <path d="M60 132v28" stroke={C.navyDark} strokeWidth="2" />
+          <circle cx="60" cy="140" r="1.6" fill={C.navyDark} />
+          <circle cx="60" cy="149" r="1.6" fill={C.navyDark} />
+          {/* Badge */}
+          <rect x="74" y="134" width="14" height="10" rx="1.5" fill={C.white} />
+          <path d="M77 138h8M77 141h5" stroke={C.navy} strokeWidth="1.4" />
+          <g transform="translate(0 12)">
+          {/* Cheveux naturels (volume) */}
+          <g fill={C.hair}>
+            <circle cx="60" cy="44" r="21" />
+            <circle cx="41" cy="54" r="13" />
+            <circle cx="79" cy="54" r="13" />
+            <circle cx="38" cy="70" r="9" />
+            <circle cx="82" cy="70" r="9" />
+          </g>
+          <Face skin="#8a5a3b" shade="#744a30" />
+          <path d="M40 62c4-10 11-14 20-14s16 4 20 14c-6-5-13-7-20-7s-14 2-20 7Z" fill={C.hair} />
+          {/* Lunettes de protection relevées */}
+          <path d="M42 51c4-3 10-5 18-5s14 2 18 5l-2 6c-4-2-9-3-16-3s-12 1-16 3Z" fill={C.gold} opacity=".9" />
+          <path d="M45 51.5c4-2 9-3 15-3s11 1 15 3" stroke={C.white} strokeWidth="1.2" fill="none" opacity=".7" />
+          </g>
         </>
       );
   }
@@ -79,11 +157,11 @@ function Drawing({ kind }: { kind: AvatarKind }) {
 export default function Avatar({ kind, className = '' }: { kind: AvatarKind; className?: string }) {
   const m = META[kind];
   return (
-    <div className={`avatar ${className}`} role="img" aria-label={`Pictogramme : ${m.label}`}>
+    <div className={`avatar ${className}`} role="img" aria-label={`Illustration : ${m.label}`}>
       <span className="avatar__code">{m.code}</span>
       <span className="avatar__scale">Éch. 1:50</span>
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" aria-hidden="true">
-        <Drawing kind={kind} />
+      <svg viewBox="0 0 120 160" aria-hidden="true">
+        <Figure kind={kind} />
       </svg>
     </div>
   );

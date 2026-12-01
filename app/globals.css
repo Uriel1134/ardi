@@ -1351,8 +1351,9 @@ body.is-locked { overflow: hidden; }
   color: rgba(255, 255, 255, 0.88);
   overflow: hidden;
 }
-.avatar svg { width: 74%; height: auto; transition: transform 0.6s var(--ease); }
-.avatar .av-gold { stroke: var(--gold); }
+/* Le buste repose sur le bas du cadre */
+.avatar { place-items: end center; }
+.avatar svg { width: 92%; height: auto; display: block; transform-origin: bottom center; transition: transform 0.6s var(--ease); }
 .avatar__code, .avatar__scale {
   position: absolute;
   font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
@@ -1360,8 +1361,8 @@ body.is-locked { overflow: hidden; }
 }
 .avatar__code { top: 0.8rem; left: 0.9rem; color: var(--gold); }
 .avatar__code::before { content: ''; display: inline-block; width: 7px; height: 7px; background: var(--gold); margin-right: 0.45rem; vertical-align: 0.05em; }
-.avatar__scale { bottom: 0.8rem; right: 0.9rem; }
-.member:hover .avatar svg, .team-strip figure:hover .avatar svg { transform: scale(1.06) translateY(-2%); }
+.avatar__scale { top: 0.8rem; right: 0.9rem; }
+.member:hover .avatar svg, .team-strip figure:hover .avatar svg { transform: scale(1.04); }
 .member__img .avatar { width: 100%; height: 100%; }
 
 /* Journal (liens) ------------------------------------------------------ */
