@@ -1,4 +1,5 @@
 import Lens from '@/components/Lens';
+import Avatar, { type AvatarKind } from '@/components/Avatar';
 import TLink from '@/components/TLink';
 import QuoteButton from '@/components/QuoteButton';
 import Status from '@/components/Status';
@@ -6,11 +7,11 @@ import { ArrowRight } from '@/components/Icons';
 import { POLES } from '@/lib/poles';
 import { FALLBACK_IMG, articleHref, company, news, pad, projectHref, projectRef, projects, telHref } from '@/lib/site';
 
-const TEAM_STRIP = [
-  { img: 'photo-1560250097-0b93528c311a', label: 'Direction générale' },
-  { img: 'photo-1573496359142-b8d87734a5a2', label: "Bureau d'études" },
-  { img: 'photo-1507003211169-0a1dd7228f2d', label: 'Travaux' },
-  { img: 'photo-1580489944761-15a19d654956', label: 'Diagnostic' },
+const TEAM_STRIP: { kind: AvatarKind; label: string }[] = [
+  { kind: 'direction', label: 'Direction générale' },
+  { kind: 'etudes', label: "Bureau d'études" },
+  { kind: 'travaux', label: 'Travaux' },
+  { kind: 'diagnostic', label: 'Diagnostic' },
 ];
 
 const METHOD = [
@@ -189,7 +190,7 @@ export default function HomePage() {
           <div className="team-strip">
             {TEAM_STRIP.map((m) => (
               <figure className="reveal" key={m.label}>
-                <img src={`https://images.unsplash.com/${m.img}?auto=format&fit=crop&w=400&q=80`} alt={m.label} loading="lazy" />
+                <Avatar kind={m.kind} />
                 <figcaption>{m.label}</figcaption>
               </figure>
             ))}

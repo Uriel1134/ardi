@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SheetHead from '@/components/SheetHead';
 import SheetNav from '@/components/SheetNav';
+import Avatar, { type AvatarKind } from '@/components/Avatar';
 import { ArrowRight } from '@/components/Icons';
 import { company } from '@/lib/site';
 
@@ -10,11 +11,11 @@ export const metadata: Metadata = {
     "L'équipe d'ARDI du Patrimoine : ingénieurs génie civil, architectes, conducteurs de travaux et experts en pathologies du bâtiment.",
 };
 
-const MEMBERS = [
-  { img: 'photo-1560250097-0b93528c311a', unit: 'Direction générale', role: 'Directeur général, ingénieur génie civil', bio: "Quinze ans de direction de chantiers complexes et d'ingénierie des structures en Afrique de l'Ouest." },
-  { img: 'photo-1573496359142-b8d87734a5a2', unit: "Bureau d'études", role: 'Responsable conception & BIM', bio: "Architecture bioclimatique, modélisation numérique et coordination des plans d'exécution." },
-  { img: 'photo-1507003211169-0a1dd7228f2d', unit: 'Travaux', role: 'Conducteur principal de travaux', bio: 'Présent chaque jour sur site : approvisionnements, sécurité et tenue du calendrier.' },
-  { img: 'photo-1580489944761-15a19d654956', unit: 'Diagnostic', role: 'Expert pathologies du bâtiment', bio: 'Auscultation non destructive, infiltrations, fissuration et reprises en sous-œuvre.' },
+const MEMBERS: { kind: AvatarKind; unit: string; role: string; bio: string }[] = [
+  { kind: 'direction', unit: 'Direction générale', role: 'Directeur général, ingénieur génie civil', bio: "Quinze ans de direction de chantiers complexes et d'ingénierie des structures en Afrique de l'Ouest." },
+  { kind: 'etudes', unit: "Bureau d'études", role: 'Responsable conception & BIM', bio: "Architecture bioclimatique, modélisation numérique et coordination des plans d'exécution." },
+  { kind: 'travaux', unit: 'Travaux', role: 'Conducteur principal de travaux', bio: 'Présent chaque jour sur site : approvisionnements, sécurité et tenue du calendrier.' },
+  { kind: 'diagnostic', unit: 'Diagnostic', role: 'Expert pathologies du bâtiment', bio: 'Auscultation non destructive, infiltrations, fissuration et reprises en sous-œuvre.' },
 ];
 
 const PRINCIPLES = [
@@ -44,7 +45,7 @@ export default function EquipePage() {
             {MEMBERS.map((m) => (
               <article className="member reveal" key={m.unit}>
                 <div className="member__img">
-                  <img src={`https://images.unsplash.com/${m.img}?auto=format&fit=crop&w=600&q=80`} alt={m.role} loading="lazy" />
+                  <Avatar kind={m.kind} />
                 </div>
                 <p className="member__unit">{m.unit}</p>
                 <h2 className="member__role">{m.role}</h2>
