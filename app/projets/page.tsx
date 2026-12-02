@@ -4,28 +4,28 @@ import SheetNav from '@/components/SheetNav';
 import Registry from '@/components/Registry';
 import TLink from '@/components/TLink';
 import { ArrowRight } from '@/components/Icons';
-import { pad, projects } from '@/lib/site';
+import { INTERVENTION_TYPES } from '@/lib/data';
+import { pad, projects, sheet } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Projets',
+  title: 'Références — études, contrôle, expertise et diagnostic',
   description:
-    "Registre des projets d'ARDI du Patrimoine : ouvrages livrés, chantiers en cours, études et projets à venir au Bénin.",
+    "Références d'ARDI du Patrimoine classées par type d'intervention : études techniques et conception, contrôle et supervision des travaux, expertise et diagnostic, investigations et essais techniques.",
 };
 
 export default function ProjetsPage() {
-  const done = projects.filter((p) => p.status === 'Réalisé').length;
-  const live = projects.filter((p) => p.status === "En cours d'exécution").length;
+  const count = (t: string) => pad(projects.filter((p) => p.type === t).length);
   return (
     <>
       <SheetHead
-        n="03"
-        title="Registre des projets."
-        lede="Ce que nous avons construit, ce qui sort de terre, ce qui se dessine."
+        n={sheet('projets').n}
+        title="Registre des références."
+        lede="Chaque fiche précise la mission confiée à ARDI : études, contrôle, expertise ou investigations. Les travaux sont exécutés par les entreprises de construction retenues par les maîtres d'ouvrage."
         strip={[
-          { label: 'Au registre', value: `${pad(projects.length)} projets` },
-          { label: 'Livrés', value: pad(done) },
-          { label: 'En chantier', value: pad(live) },
-          { label: 'Domaines', value: 'Pôles A — D' },
+          { label: 'Études & conception', value: count(INTERVENTION_TYPES[0]) },
+          { label: 'Contrôle & supervision', value: count(INTERVENTION_TYPES[1]) },
+          { label: 'Expertise & diagnostic', value: count(INTERVENTION_TYPES[2]) },
+          { label: 'Investigations & essais', value: count(INTERVENTION_TYPES[3]) },
         ]}
       />
 
@@ -38,10 +38,10 @@ export default function ProjetsPage() {
       <section className="brief brief--compact">
         <div className="wrap brief__inner">
           <div>
-            <p className="mono">Votre projet pourrait rejoindre ce registre</p>
-            <h2>Racontez-nous ce que vous voulez bâtir, rénover ou faire expertiser.</h2>
+            <p className="mono">Votre ouvrage, notre prochaine mission</p>
+            <h2>Une étude, un contrôle de chantier, un diagnostic&nbsp;? Présentez-nous votre besoin.</h2>
           </div>
-          <TLink className="btn btn--navy" href="/contact">Démarrer un projet <ArrowRight /></TLink>
+          <TLink className="btn btn--navy" href="/contact">Présenter mon besoin <ArrowRight /></TLink>
         </div>
       </section>
 

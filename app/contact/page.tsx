@@ -2,26 +2,26 @@ import type { Metadata } from 'next';
 import SheetHead from '@/components/SheetHead';
 import SheetNav from '@/components/SheetNav';
 import ContactForm from '@/components/ContactForm';
-import { company, telHref } from '@/lib/site';
+import { company, sheet, telHref } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Contact',
+  title: 'Contact — demande d’étude, de contrôle ou d’expertise',
   description:
-    "Contactez ARDI du Patrimoine à Sékandji (Bénin) : demande d'étude, de devis ou d'expertise. Réponse sous 24 heures ouvrées.",
+    "Contactez ARDI du Patrimoine à Sékandji (Bénin) : études techniques, contrôle et supervision des travaux, expertise bâtiment et diagnostic structurel.",
 };
 
 export default function ContactPage() {
   return (
     <>
       <SheetHead
-        n="06"
-        title={<>Parlons <em>de votre ouvrage.</em></>}
-        lede="Décrivez votre besoin, joignez vos plans ou quelques photos. Un ingénieur revient vers vous sous 24 heures ouvrées."
+        n={sheet('contact').n}
+        title={<>Présentez-nous <em>votre besoin.</em></>}
+        lede="Vous avez un projet de construction, un bâtiment à inspecter, un ouvrage à diagnostiquer ou un besoin d'assistance technique ? Notre équipe étudiera votre demande et vous orientera vers la prestation adaptée."
         strip={[
-          { label: 'Délai de réponse', value: '24 h ouvrées' },
-          { label: 'Semaine', value: '08h00 – 18h30' },
-          { label: 'Samedi', value: '09h00 – 14h00' },
-          { label: 'Devis', value: 'Sans engagement' },
+          { label: 'Téléphone / WhatsApp', value: company.phones[0] },
+          { label: 'Semaine', value: company.hours.week },
+          { label: 'Samedi', value: company.hours.saturday },
+          { label: 'Demande', value: 'Sans engagement' },
         ]}
       />
 
@@ -31,7 +31,7 @@ export default function ContactPage() {
             <aside className="contact__info on-dark">
               <dl>
                 <div className="c-line c-line--big">
-                  <dt>Téléphone</dt>
+                  <dt>Téléphone / WhatsApp</dt>
                   <dd>
                     {company.phones.map((ph) => (
                       <a key={ph} href={telHref(ph)} style={{ display: 'block' }}>{ph}</a>
@@ -41,7 +41,7 @@ export default function ContactPage() {
               </dl>
               <dl>
                 <div className="c-line">
-                  <dt>Courriel</dt>
+                  <dt>Adresse électronique</dt>
                   <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
                 </div>
               </dl>
@@ -54,7 +54,7 @@ export default function ContactPage() {
               <dl>
                 <div className="c-line">
                   <dt>Horaires</dt>
-                  <dd>Lun. – Ven. 08h00 – 18h30<br />Sam. 09h00 – 14h00</dd>
+                  <dd>Lun. – Ven. {company.hours.week}<br />Sam. {company.hours.saturday}</dd>
                 </div>
               </dl>
               <div className="contact__map">

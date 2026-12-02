@@ -5,16 +5,18 @@ import TLink from './TLink';
 import Status from './Status';
 import { ArrowRight, GridIcon, ListIcon, Search } from './Icons';
 import { useSite } from './site-context';
-import type { Project } from '@/lib/data';
-import { FALLBACK_IMG, pad, projectHref, projectRef } from '@/lib/site';
+import { INTERVENTION_TYPES, type Project } from '@/lib/data';
+import { FALLBACK_IMG, STATUS, pad, projectHref, projectRef } from '@/lib/site';
 
-const TABS = [
-  { status: 'Tous', label: 'Tous' },
-  { status: 'Réalisé', label: 'Livrés' },
-  { status: "En cours d'exécution", label: 'En chantier' },
-  { status: 'En étude', label: 'En étude' },
-  { status: 'À venir', label: 'À venir' },
+/** Onglets : classement par type d'intervention (cahier des charges §5). */
+const TABS: { type: string; label: string }[] = [
+  { type: 'Tous', label: 'Toutes' },
+  { type: INTERVENTION_TYPES[0], label: 'Études & conception' },
+  { type: INTERVENTION_TYPES[1], label: 'Contrôle & supervision' },
+  { type: INTERVENTION_TYPES[2], label: 'Expertise & diagnostic' },
+  { type: INTERVENTION_TYPES[3], label: 'Investigations & essais' },
 ];
+const shortType = (t: string) => TABS.find((x) => x.type === t)?.label ?? t;
 
 // Rythme éditorial 7/5 · 4/4/4 · 5/7 ; la dernière rangée incomplète occupe toute la largeur.
 const SPANS = [7, 5, 4, 4, 4, 5, 7];
@@ -36,16 +38,16 @@ const uniq = (values: (string | undefined)[]) =>
 
 export default function Registry({ projects }: { projects: Project[] }) {
   const { go } = useSite();
+  const [type, setType] = useState('Tous');
   const [status, setStatus] = useState('Tous');
-  const [category, setCategory] = useState('Toutes');
   const [location, setLocation] = useState('Toutes');
   const [search, setSearch] = useState('');
   const [view, setView] = useState<'grid' | 'list'>('grid');
 
-  // Préférences : statut depuis l'adresse (?statut=Réalisé), vue mémorisée
+  // Type depuis l'adresse (?type=…), vue mémorisée
   useEffect(() => {
-    const qs = new URLSearchParams(window.location.search).get('statut');
-    if (qs && TABS.some((t) => t.status === qs)) setStatus(qs);
+    const qs = new URLSearchParams(window.location.search).get('type');
+    if (qs && TABS.some((t) => t.type === qs)) setType(qs);
     try { if (localStorage.getItem('ardi.view') === 'list') setView('list'); } catch { /* stockage indisponible */ }
   }, []);
   const changeView = (v: 'grid' | 'list') => {
@@ -53,38 +55,38 @@ export default function Registry({ projects }: { projects: Project[] }) {
     try { localStorage.setItem('ardi.view', v); } catch { /* ignore */ }
   };
 
-  const categories = useMemo(() => uniq(projects.map((p) => p.category)), [projects]);
+  const statuses = useMemo(() => uniq(projects.map((p) => p.status)), [projects]);
   const locations = useMemo(() => uniq(projects.map((p) => p.location)), [projects]);
 
   const list = useMemo(() => {
     const q = search.toLowerCase().trim();
     return projects.filter((p) => {
+      if (type !== 'Tous' && p.type !== type) return false;
       if (status !== 'Tous' && p.status !== status) return false;
-      if (category !== 'Toutes' && p.category !== category) return false;
       if (location !== 'Toutes' && p.location !== location) return false;
-      if (q && ![p.title, p.shortDesc, p.location, p.client, p.category].join(' ').toLowerCase().includes(q)) return false;
+      if (q && ![p.title, p.shortDesc, p.location, p.nature, p.mission, p.type, ...(p.services ?? [])].join(' ').toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [projects, status, category, location, search]);
+  }, [projects, type, status, location, search]);
 
-  const reset = () => { setStatus('Tous'); setCategory('Toutes'); setLocation('Toutes'); setSearch(''); };
+  const reset = () => { setType('Tous'); setStatus('Tous'); setLocation('Toutes'); setSearch(''); };
   const sizes = layoutClasses(list.length);
 
   return (
     <>
-      <p className="sr-only" aria-live="polite">{list.length} projet(s) affiché(s)</p>
+      <p className="sr-only" aria-live="polite">{list.length} référence(s) affichée(s)</p>
       <div className="toolbar">
-        <div className="tabs" role="tablist">
+        <div className="tabs" role="tablist" aria-label="Type d'intervention">
           {TABS.map((t) => {
-            const n = t.status === 'Tous' ? projects.length : projects.filter((p) => p.status === t.status).length;
+            const n = t.type === 'Tous' ? projects.length : projects.filter((p) => p.type === t.type).length;
             return (
               <button
-                key={t.status}
+                key={t.type}
                 type="button"
                 role="tab"
-                aria-selected={status === t.status}
-                className={`tab${status === t.status ? ' is-active' : ''}`}
-                onClick={() => setStatus(t.status)}
+                aria-selected={type === t.type}
+                className={`tab${type === t.type ? ' is-active' : ''}`}
+                onClick={() => setType(t.type)}
               >
                 {t.label}<sup>{pad(n)}</sup>
               </button>
@@ -93,23 +95,23 @@ export default function Registry({ projects }: { projects: Project[] }) {
         </div>
         <div className="toolbar__tools">
           <label className="field-inline">
-            <span className="sr-only">Domaine</span>
-            <select value={category} onChange={(e) => setCategory(e.target.value)}>
-              <option value="Toutes">Tous les domaines</option>
-              {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+            <span className="sr-only">Avancement</span>
+            <select value={status} onChange={(e) => setStatus(e.target.value)}>
+              <option value="Tous">Tout avancement</option>
+              {statuses.map((s) => <option key={s} value={s}>{STATUS[s]?.label ?? s}</option>)}
             </select>
           </label>
           <label className="field-inline">
             <span className="sr-only">Localisation</span>
             <select value={location} onChange={(e) => setLocation(e.target.value)}>
-              <option value="Toutes">Toutes les villes</option>
+              <option value="Toutes">Toutes les localités</option>
               {locations.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </label>
           <label className="field-inline field-inline--search">
             <Search />
             <span className="sr-only">Rechercher</span>
-            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Projet, client, ville…" />
+            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Mission, ouvrage, ville…" />
           </label>
           <div className="view-toggle" role="group" aria-label="Affichage">
             <button type="button" className={view === 'grid' ? 'is-active' : ''} aria-label="Vue grille" onClick={() => changeView('grid')}><GridIcon /></button>
@@ -120,13 +122,13 @@ export default function Registry({ projects }: { projects: Project[] }) {
 
       {list.length === 0 ? (
         <div className="empty">
-          <strong>Aucun projet ne correspond à ces critères.</strong>
+          <strong>Aucune référence ne correspond à ces critères.</strong>
           <p>Élargissez la recherche ou revenez à l&apos;ensemble du registre.</p>
           <button type="button" className="btn btn--line btn--sm" onClick={reset}>Tout afficher</button>
         </div>
       ) : view === 'list' ? (
         <table className="p-table">
-          <thead><tr><th>Réf.</th><th>Projet</th><th>Lieu</th><th>Domaine</th><th>Statut</th><th /></tr></thead>
+          <thead><tr><th>Réf.</th><th>Référence</th><th>Lieu</th><th>Intervention</th><th>Avancement</th><th /></tr></thead>
           <tbody>
             {list.map((p) => (
               <tr
@@ -140,7 +142,7 @@ export default function Registry({ projects }: { projects: Project[] }) {
                 <td>{projectRef(p)}</td>
                 <td><TLink className="p-row__title" href={projectHref(p)} tabIndex={-1} onClick={(e) => e.stopPropagation()}>{p.title}</TLink></td>
                 <td>{p.location || 'Bénin'}</td>
-                <td>{p.category}</td>
+                <td>{shortType(p.type)}</td>
                 <td><Status value={p.status} /></td>
                 <td><ArrowRight /></td>
               </tr>
@@ -157,11 +159,11 @@ export default function Registry({ projects }: { projects: Project[] }) {
                 <span className="p-card__open" aria-hidden="true"><ArrowRight /></span>
               </div>
               <div className="p-card__meta">
-                <Status value={p.status} />
+                <span className="mono" style={{ color: 'var(--gold-deep)' }}>{shortType(p.type)}</span>
                 <span className="mono" style={{ color: 'var(--slate)' }}>{p.location || 'Bénin'}</span>
               </div>
               <h3 className="p-card__title">{p.title}</h3>
-              <p className="p-card__sub">{p.category}</p>
+              <p className="p-card__sub"><Status value={p.status} /></p>
             </TLink>
           ))}
         </div>

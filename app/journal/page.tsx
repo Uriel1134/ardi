@@ -4,10 +4,10 @@ import SheetNav from '@/components/SheetNav';
 import TLink from '@/components/TLink';
 import NewsMeta from '@/components/NewsMeta';
 import { ArrowRight } from '@/components/Icons';
-import { FALLBACK_IMG, articleHref, news, pad } from '@/lib/site';
+import { FALLBACK_IMG, articleHref, news, pad, sheet } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Journal',
+  title: 'Journal — actualités et publications techniques',
   description:
     "Notes de chantier et conseils d'ingénieurs : infiltrations en zone côtière, visites de chantier, entretien et valorisation du patrimoine au Bénin.",
 };
@@ -17,12 +17,12 @@ export default function JournalPage() {
   return (
     <>
       <SheetHead
-        n="05"
-        title={<>Notes de chantier <em>et conseils d&apos;ingénieurs.</em></>}
-        lede="Ce que nous observons sur le terrain, et ce que nous en retenons pour vos bâtiments."
+        n={sheet('journal').n}
+        title={<>Actualités <em>et publications techniques.</em></>}
+        lede="Retours d'expérience, conseils techniques et notes de mission de nos ingénieurs."
         strip={[
           { label: 'Notes publiées', value: pad(news.length) },
-          { label: 'Rubriques', value: 'Conseils · Chantiers' },
+          { label: 'Rubriques', value: 'Conseils · Contrôle · Patrimoine' },
           { label: 'Rédaction', value: "Bureau d'études" },
           { label: 'Écrit depuis', value: 'Sékandji' },
         ]}
