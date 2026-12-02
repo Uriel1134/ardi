@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { useSite } from './site-context';
 
-/** Bouton qui ouvre la fenêtre « Demander une prestation », éventuellement pré-remplie. */
+/** Bouton qui ouvre la fenêtre « Demander une étude », éventuellement pré-remplie. */
 export default function QuoteButton({
   children,
   className = 'btn btn--gold',

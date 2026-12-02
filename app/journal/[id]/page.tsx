@@ -4,7 +4,7 @@ import TLink from '@/components/TLink';
 import NewsMeta from '@/components/NewsMeta';
 import QuoteButton from '@/components/QuoteButton';
 import { ArrowRight } from '@/components/Icons';
-import { FALLBACK_IMG, articleHref, news, sheet } from '@/lib/site';
+import { FALLBACK_IMG, articleHref, news } from '@/lib/site';
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -36,7 +36,7 @@ export default async function ArticlePage({ params }: Params) {
         <header className="ar-head">
           <div className="wrap ar-wrap">
             <p className="crumbs">
-              <TLink href="/">Accueil</TLink> / <TLink href="/journal">{sheet('journal').n} Journal</TLink>
+              <TLink href="/">Accueil</TLink> / <TLink href="/journal">05 Journal</TLink>
             </p>
             <NewsMeta n={n} />
             <h1 className="ar-title">{n.title}</h1>
@@ -62,7 +62,7 @@ export default async function ArticlePage({ params }: Params) {
       {others.length ? (
         <section className="section ar-more">
           <div className="wrap">
-            <p className="sheet-label"><b>{sheet('journal').n}</b> À lire aussi</p>
+            <p className="sheet-label"><b>05</b> À lire aussi</p>
             <div className="ar-more__grid">
               {others.map((o) => (
                 <TLink className="ar-card" href={articleHref(o)} key={o.id}>

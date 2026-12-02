@@ -3,13 +3,13 @@
  * sur fond de planche quadrillée. Remplacent les photos de banque d'images
  * en attendant de vrais portraits de l'équipe.
  */
-export type AvatarKind = 'direction' | 'etudes' | 'controle' | 'diagnostic';
+export type AvatarKind = 'direction' | 'etudes' | 'travaux' | 'diagnostic';
 
 const META: Record<AvatarKind, { code: string; label: string }> = {
   direction: { code: 'DG', label: 'Direction générale' },
-  etudes: { code: 'D.01', label: 'Études techniques et conception' },
-  controle: { code: 'D.02', label: 'Contrôle et supervision' },
-  diagnostic: { code: 'D.03', label: 'Expertise et diagnostic' },
+  etudes: { code: 'BE', label: "Bureau d'études" },
+  travaux: { code: 'TX', label: 'Travaux' },
+  diagnostic: { code: 'DX', label: 'Diagnostic' },
 };
 
 const C = {
@@ -98,8 +98,8 @@ function Figure({ kind }: { kind: AvatarKind }) {
         </>
       );
 
-    /* Contrôle et supervision : casque, gilet haute visibilité, barbe courte */
-    case 'controle':
+    /* Travaux : casque, gilet haute visibilité, barbe courte */
+    case 'travaux':
       return (
         <>
           <path d="M49 98h22v26H49z" fill="#58351e" />

@@ -1,64 +1,57 @@
 import type { Metadata } from 'next';
 import SheetHead from '@/components/SheetHead';
 import SheetNav from '@/components/SheetNav';
-import Avatar from '@/components/Avatar';
+import Avatar, { type AvatarKind } from '@/components/Avatar';
 import { ArrowRight } from '@/components/Icons';
-import { DEPARTMENTS } from '@/lib/poles';
-import { company, sheet } from '@/lib/site';
+import { company } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Équipe — organisation et départements techniques',
+  title: 'Équipe',
   description:
-    "Organisation d'ARDI du Patrimoine : direction générale et départements études techniques et conception, contrôle et supervision, expertise et diagnostic.",
+    "L'équipe d'ARDI du Patrimoine : ingénieurs génie civil, architectes, conducteurs de travaux et experts en pathologies du bâtiment.",
 };
+
+const MEMBERS: { kind: AvatarKind; unit: string; role: string; bio: string }[] = [
+  { kind: 'direction', unit: 'Direction générale', role: 'Directeur général, ingénieur génie civil', bio: "Quinze ans de direction de chantiers complexes et d'ingénierie des structures en Afrique de l'Ouest." },
+  { kind: 'etudes', unit: "Bureau d'études", role: 'Responsable conception & BIM', bio: "Architecture bioclimatique, modélisation numérique et coordination des plans d'exécution." },
+  { kind: 'travaux', unit: 'Travaux', role: 'Conducteur principal de travaux', bio: 'Présent chaque jour sur site : approvisionnements, sécurité et tenue du calendrier.' },
+  { kind: 'diagnostic', unit: 'Diagnostic', role: 'Expert pathologies du bâtiment', bio: 'Auscultation non destructive, infiltrations, fissuration et reprises en sous-œuvre.' },
+];
 
 const PRINCIPLES = [
   ['i.', "Le terrain d'abord", 'Aucun diagnostic ni dimensionnement sans visite. Les plans ne disent pas tout ce que le sol et les murs racontent.'],
-  ['ii.', 'Un interlocuteur technique', 'Chaque mission a un référent qui suit votre dossier de la première visite au rapport final.'],
-  ['iii.', 'Tout par écrit', 'Comptes rendus, rapports et recommandations : vous gardez la trace de chaque constat et de chaque décision.'],
+  ['ii.', 'Un nom, un numéro', "Chaque dossier a un ingénieur référent. C'est lui que vous appelez, du devis à la réception."],
+  ['iii.', 'Tout par écrit', 'Comptes rendus de chantier, plans à jour, réserves levées : vous gardez la trace de chaque décision.'],
 ];
 
 export default function EquipePage() {
-  const n = sheet('equipe').n;
   return (
     <>
       <SheetHead
-        n={n}
-        title={<>Une direction, <em>trois départements techniques.</em></>}
-        lede="Chaque mission est confiée au département compétent, sous la coordination de la direction générale."
+        n="04"
+        title={<>Des ingénieurs <em>qui vont sur le chantier.</em></>}
+        lede="Ingénieurs, architectes, conducteurs de travaux et diagnostiqueurs travaillent dans les mêmes locaux, sur les mêmes dossiers."
         strip={[
-          { label: 'Département 01', value: 'Études & conception' },
-          { label: 'Département 02', value: 'Contrôle & supervision' },
-          { label: 'Département 03', value: 'Expertise & diagnostic' },
-          { label: 'Siège', value: 'Sékandji' },
+          { label: 'Métiers', value: '4' },
+          { label: 'Disciplines', value: 'Génie civil · Architecture' },
+          { label: 'Interlocuteur', value: '1 référent par dossier' },
+          { label: 'Basée à', value: 'Sékandji' },
         ]}
       />
 
-      {/* Organigramme */}
       <section className="section">
         <div className="wrap">
-          <div className="org">
-            <article className="org__top reveal">
-              <div className="org__avatar"><Avatar kind="direction" /></div>
-              <div>
-                <p className="member__unit">Direction générale</p>
-                <h2 className="member__role">Pilotage technique et coordination des départements</h2>
-                <p className="member__bio">Définit les orientations, garantit la qualité des livrables et coordonne les missions.</p>
-              </div>
-            </article>
-            <div className="org__lines" aria-hidden="true"><span /><span /><span /></div>
-            <div className="org__deps">
-              {DEPARTMENTS.map((d) => (
-                <article className="org__dep reveal" key={d.code}>
-                  <div className="org__avatar"><Avatar kind={d.kind} /></div>
-                  <p className="member__unit">Département {d.code}</p>
-                  <h2 className="member__role">{d.title.replace('Département ', '')}</h2>
-                  <ul className="org__tasks">
-                    {d.tasks.map((t) => <li key={t}>{t}</li>)}
-                  </ul>
-                </article>
-              ))}
-            </div>
+          <div className="team">
+            {MEMBERS.map((m) => (
+              <article className="member reveal" key={m.unit}>
+                <div className="member__img">
+                  <Avatar kind={m.kind} />
+                </div>
+                <p className="member__unit">{m.unit}</p>
+                <h2 className="member__role">{m.role}</h2>
+                <p className="member__bio">{m.bio}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -67,14 +60,14 @@ export default function EquipePage() {
         <div className="wrap">
           <div className="section-top">
             <div>
-              <p className="sheet-label"><b>{n}.B</b> Façon de travailler</p>
+              <p className="sheet-label"><b>04.B</b> Façon de travailler</p>
               <h2 className="h-section">Trois habitudes que nous ne négocions pas.</h2>
             </div>
           </div>
           <div className="principles">
-            {PRINCIPLES.map(([k, t, d]) => (
-              <div className="principle reveal" key={k}>
-                <span className="mono" style={{ color: 'var(--gold-deep)' }}>{k}</span>
+            {PRINCIPLES.map(([n, t, d]) => (
+              <div className="principle reveal" key={n}>
+                <span className="mono" style={{ color: 'var(--gold-deep)' }}>{n}</span>
                 <h3>{t}</h3>
                 <p>{d}</p>
               </div>
@@ -88,10 +81,10 @@ export default function EquipePage() {
           <div className="join reveal">
             <div>
               <p className="mono">Nous rejoindre</p>
-              <h2>Ingénieur, technicien, dessinateur-projeteur&nbsp;? Parlons-en.</h2>
+              <h2>Ingénieur, technicien, conducteur de travaux&nbsp;? Parlons-en.</h2>
               <p>
-                Nous recevons volontiers les candidatures spontanées et les demandes de stage dans nos trois départements.
-                Joignez votre CV et quelques mots sur votre parcours.
+                Nous recevons volontiers les candidatures spontanées et les demandes de stage. Joignez votre CV et quelques mots
+                sur les chantiers qui vous ont marqué.
               </p>
             </div>
             <a className="btn btn--gold" href={`mailto:${company.email}?subject=${encodeURIComponent('Candidature spontanée')}`}>

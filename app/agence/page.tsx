@@ -3,92 +3,79 @@ import SheetHead from '@/components/SheetHead';
 import SheetNav from '@/components/SheetNav';
 import TLink from '@/components/TLink';
 import { ArrowRight } from '@/components/Icons';
-import { ENGAGEMENTS, METHOD, VALUES } from '@/lib/poles';
-import { pad, sheet } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "L'agence — bureau d'études génie civil au Bénin",
+  title: "L'agence",
   description:
-    "ARDI du Patrimoine, structure béninoise d'ingénierie et d'expertise technique : génie civil, bâtiment, contrôle des travaux et diagnostic des ouvrages.",
+    "ARDI du Patrimoine, bureau d'études et entreprise du bâtiment à Sékandji (Bénin) : notre approche, notre méthode en cinq temps et nos quatre engagements.",
 };
 
-const ROMAN = ['i.', 'ii.', 'iii.', 'iv.'];
+const PLEDGES = [
+  ['i.', 'Une qualité qui dure', "Matériaux contrôlés, règles de l'art respectées, ouvrages pensés pour plusieurs décennies."],
+  ['ii.', 'Un accompagnement personnel', 'Un interlocuteur ingénieur qui connaît votre dossier, vous conseille et défend vos intérêts.'],
+  ['iii.', 'Des délais tenus', 'Planning établi avant le premier coup de pioche, jalons suivis chaque semaine.'],
+  ['iv.', 'Sécurité et fiabilité', 'Contrôles techniques permanents, chantiers sécurisés, conformité réglementaire vérifiée.'],
+];
+
+const METHOD = [
+  ['Visite & écoute', "Nous visitons le site, écoutons le besoin et relevons l'existant."],
+  ['Études', 'Sol, structure, plans et budget : tout est chiffré avant de démarrer.'],
+  ['Chantier', "Un conducteur de travaux sur place et un point d'avancement chaque semaine."],
+  ['Réception', 'Contrôles, levée des réserves, remise des plans et des documents.'],
+  ['Suivi', "Carnet d'entretien et visites périodiques pour préserver la valeur du bien."],
+];
+
+const ZONES = ['Cotonou', 'Abomey-Calavi', 'Sèmè-Podji', 'Porto-Novo', 'Grand-Popo', 'Parakou'];
 
 export default function AgencePage() {
-  const n = sheet('agence').n;
   return (
     <>
       <SheetHead
-        n={n}
-        title={<>Une expertise technique <em>au service de votre patrimoine.</em></>}
-        lede="ARDI du Patrimoine est une structure béninoise spécialisée dans les domaines du génie civil, du bâtiment et de l'expertise technique des ouvrages."
+        n="01"
+        title={<>Un bureau d&apos;études qui reste <em>après la livraison.</em></>}
+        lede="ARDI du Patrimoine accompagne particuliers, promoteurs, entreprises et institutions pendant toute la vie d'un bâtiment."
         strip={[
           { label: 'Siège', value: 'Sékandji, Bénin' },
-          { label: 'Domaines', value: 'Génie civil · Bâtiment' },
-          { label: 'Approche', value: 'Ingénierie · Expertise · Conseil' },
-          { label: 'Zone', value: 'Bénin et sous-région' },
+          { label: 'Ouvrages suivis', value: '45+' },
+          { label: 'Surfaces', value: '125 000 m²' },
+          { label: 'Pratique', value: '10+ ans' },
         ]}
       />
 
       <section className="section">
         <div className="wrap">
           <p className="agency__statement reveal" style={{ marginTop: 0 }}>
-            Notre mission est d&apos;accompagner les acteurs publics et privés dans la conception, l&apos;analyse, le contrôle,
-            le diagnostic et la valorisation de leurs ouvrages et patrimoines immobiliers.{' '}
-            <span>
-              Nous intervenons à différentes étapes du cycle de vie des bâtiments&nbsp;: de la conception aux études techniques,
-              du suivi des travaux à l&apos;expertise des ouvrages existants.
-            </span>
+            De l&apos;étude de sol à la réception des travaux, puis bien au-delà.{' '}
+            <span>C&apos;est après la livraison qu&apos;un patrimoine prend ou perd de la valeur&nbsp;: nous restons là pour ce moment-là aussi.</span>
           </p>
-
           <div className="agency__grid">
             <figure className="agency__media">
               <div className="frame reveal-mask">
-                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80" alt="Plans et vérifications techniques" loading="lazy" />
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80" alt="Plans d'exécution sur la table du bureau d'études" loading="lazy" />
               </div>
               <figcaption>Fig. 02 — Bureau d&apos;études, Sékandji</figcaption>
             </figure>
-
             <div className="agency__body">
-              <h3 style={{ marginTop: 0 }}>Nos valeurs</h3>
+              <p className="reveal">
+                Nos ingénieurs dimensionnent selon les Eurocodes et le BAEL, modélisent en BIM et passent le temps qu&apos;il faut
+                sur le terrain. Sur la côte béninoise, sols compressibles, air salin et remontées capillaires ne pardonnent pas
+                les approximations&nbsp;: nous les traitons dès la conception.
+              </p>
+              <p className="reveal">
+                Chaque dossier est suivi par un ingénieur référent, de la première visite à la remise des clés. Vous savez
+                toujours qui appeler.
+              </p>
+              <h3>Nos quatre engagements</h3>
               <ol className="pledges">
-                {VALUES.map((v, i) => (
-                  <li className="pledge reveal" key={v.title}>
-                    <span className="pledge__n">{ROMAN[i]}</span>
-                    <span className="pledge__t">{v.title}</span>
-                    <span className="pledge__d">{v.text}</span>
+                {PLEDGES.map(([n, t, d]) => (
+                  <li className="pledge reveal" key={n}>
+                    <span className="pledge__n">{n}</span>
+                    <span className="pledge__t">{t}</span>
+                    <span className="pledge__d">{d}</span>
                   </li>
                 ))}
               </ol>
-
-              <div className="vision reveal">
-                <p className="mono">Notre vision</p>
-                <p>
-                  Devenir une référence en matière d&apos;ingénierie, d&apos;expertise technique et de diagnostic des bâtiments
-                  et ouvrages au Bénin et dans la sous-région.
-                </p>
-              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--tight" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="section-top">
-            <div>
-              <p className="sheet-label"><b>{n}.B</b> Engagements</p>
-              <h2 className="h-section">Ce que vous pouvez attendre de nous.</h2>
-            </div>
-          </div>
-          <div className="pledge-row" style={{ marginTop: 0 }}>
-            {ENGAGEMENTS.map((e, i) => (
-              <div className="reveal" key={e.title}>
-                <span className="pledge__n">{ROMAN[i]}</span>
-                <h3 className="pledge__t">{e.title}</h3>
-                <p className="pledge__d">{e.text}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -97,17 +84,19 @@ export default function AgencePage() {
         <div className="wrap">
           <div className="section-top">
             <div>
-              <p className="sheet-label"><b>{n}.C</b> Méthode d&apos;intervention</p>
-              <h2 className="h-section">Une démarche méthodique et documentée.</h2>
+              <p className="sheet-label"><b>01.B</b> Méthode</p>
+              <h2 className="h-section">Cinq temps, toujours les mêmes.</h2>
             </div>
-            <TLink className="link-arrow" style={{ color: 'var(--white)' }} href="/moyens">Nos moyens techniques <ArrowRight /></TLink>
+            <p className="lede" style={{ maxWidth: '26em' }}>
+              Que vous nous confiiez une villa ou un entrepôt de 6&nbsp;500&nbsp;m², le dossier suit le même chemin.
+            </p>
           </div>
-          <ol className="method method--6">
-            {METHOD.map((m, i) => (
-              <li className="step reveal" key={m.title}>
-                <span className="step__n">{pad(i + 1)}</span>
-                <h3 className="step__t">{m.title}</h3>
-                <p className="step__d">{m.text}</p>
+          <ol className="method">
+            {METHOD.map(([t, d], i) => (
+              <li className="step reveal" key={t}>
+                <span className="step__n">0{i + 1}</span>
+                <h3 className="step__t">{t}</h3>
+                <p className="step__d">{d}</p>
               </li>
             ))}
           </ol>
@@ -117,16 +106,19 @@ export default function AgencePage() {
       <section className="section">
         <div className="wrap split">
           <div>
-            <p className="sheet-label"><b>{n}.D</b> Implantation</p>
-            <h2 className="h-section" style={{ marginTop: '1.25rem' }}>Basés à Sékandji, au service du Bénin et de la sous-région.</h2>
+            <p className="sheet-label"><b>01.C</b> Implantation</p>
+            <h2 className="h-section" style={{ marginTop: '1.25rem' }}>Basés à Sékandji, présents partout où vous construisez.</h2>
           </div>
           <div>
             <p className="lede">
-              Notre siège est à Sékandji, entre Cotonou et Porto-Novo. Nos équipes se déplacent sur les sites de nos clients
-              pour les visites, inspections, investigations et contrôles de chantier.
+              Notre siège est à Sékandji, entre Cotonou et Porto-Novo. Nos équipes interviennent sur l&apos;ensemble du territoire
+              béninois, du littoral jusqu&apos;au nord du pays.
             </p>
+            <div className="zones" aria-label="Communes d'intervention récentes">
+              {ZONES.map((z) => <span key={z}>{z}</span>)}
+            </div>
             <p style={{ marginTop: '2rem' }}>
-              <TLink className="link-arrow" href="/projets">Voir nos références <ArrowRight /></TLink>
+              <TLink className="link-arrow" href="/projets">Voir les projets par ville <ArrowRight /></TLink>
             </p>
           </div>
         </div>
