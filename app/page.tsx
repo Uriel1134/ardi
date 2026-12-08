@@ -1,30 +1,17 @@
 import Lens from '@/components/Lens';
-import Avatar, { type AvatarKind } from '@/components/Avatar';
+import Avatar from '@/components/Avatar';
 import TLink from '@/components/TLink';
 import QuoteButton from '@/components/QuoteButton';
-import Status from '@/components/Status';
 import { ArrowRight } from '@/components/Icons';
-import { POLES } from '@/lib/poles';
-import { FALLBACK_IMG, articleHref, company, news, pad, projectHref, projectRef, projects, telHref } from '@/lib/site';
+import { DEPARTMENTS, ENGAGEMENTS, EQUIPMENT, INDICATORS, METHOD, POLES, SOFTWARE } from '@/lib/poles';
+import { FALLBACK_IMG, articleHref, company, news, pad, poleHref, projectHref, projectRef, projects, sheet, telHref } from '@/lib/site';
 
-const TEAM_STRIP: { kind: AvatarKind; label: string }[] = [
-  { kind: 'direction', label: 'Direction générale' },
-  { kind: 'etudes', label: "Bureau d'études" },
-  { kind: 'travaux', label: 'Travaux' },
-  { kind: 'diagnostic', label: 'Diagnostic' },
-];
-
-const METHOD = [
-  ['Visite & écoute', "Nous visitons le site et relevons l'existant."],
-  ['Études', 'Sol, structure, plans et budget chiffrés.'],
-  ['Chantier', 'Un conducteur sur place, un point par semaine.'],
-  ['Réception', 'Contrôles, réserves levées, plans remis.'],
-  ['Suivi', "Carnet d'entretien et visites périodiques."],
-];
+const ROMAN = ['i.', 'ii.', 'iii.', 'iv.'];
 
 export default function HomePage() {
   const featured = projects.slice(0, 3);
   const latest = news.slice(0, 3);
+  const pl = (id: Parameters<typeof sheet>[0]) => `PL. ${sheet(id).n}`;
 
   return (
     <>
@@ -34,30 +21,39 @@ export default function HomePage() {
           <div className="hero__grid">
             <div className="hero__text">
               <div className="hero__meta">
-                <span>Bureau d&apos;études &amp; entreprise du bâtiment</span>
+                <span>ARDI du Patrimoine</span>
                 <span>Sékandji, Bénin</span>
                 <span>6°24′ N — 2°32′ E</span>
               </div>
               <h1 className="h-display">
-                Nous concevons aujourd&apos;hui ce qui vous inspire <em>demain.</em>
+                L&apos;ingénierie, l&apos;expertise et le conseil au service de la <em>durabilité</em> des ouvrages.
               </h1>
+              <p className="hero__kicker">{company.baseline}.</p>
               <p className="lede hero__lede">
-                Études de structure, chantiers, diagnostics de bâtiments fissurés, suivi de parcs immobiliers&nbsp;: une seule
-                équipe d&apos;ingénieurs suit votre ouvrage du premier relevé jusqu&apos;à son entretien.
+                ARDI du Patrimoine accompagne les particuliers, entreprises, promoteurs immobiliers et institutions dans leurs
+                projets de construction, de réhabilitation et de gestion du patrimoine bâti. Études techniques, conception,
+                diagnostic, contrôle et supervision des travaux&nbsp;: des solutions adaptées aux exigences techniques,
+                fonctionnelles et économiques de chaque projet.
               </p>
               <div className="hero__cta">
-                <QuoteButton>Démarrer un projet <ArrowRight /></QuoteButton>
-                <TLink href="/projets" className="link-arrow">Parcourir le registre des projets <ArrowRight /></TLink>
+                <TLink href="/expertises" className="btn btn--gold">Découvrir nos expertises <ArrowRight /></TLink>
+                <QuoteButton className="link-arrow">Demander une prestation <ArrowRight /></QuoteButton>
               </div>
             </div>
             <Lens />
           </div>
 
-          <div className="figures">
-            <div className="figure reveal"><span className="figure__idx">R.01</span><span className="figure__num">45<small>+</small></span><p className="figure__label">projets étudiés, livrés ou en chantier</p></div>
-            <div className="figure reveal"><span className="figure__idx">R.02</span><span className="figure__num">10<small>ans</small></span><p className="figure__label">de pratique de l&apos;ingénierie au Bénin</p></div>
-            <div className="figure reveal"><span className="figure__idx">R.03</span><span className="figure__num">125&nbsp;000<small>m²</small></span><p className="figure__label">de surfaces auditées et construites</p></div>
-            <div className="figure reveal"><span className="figure__idx">R.04</span><span className="figure__num">98<small>%</small></span><p className="figure__label">de clients satisfaits</p></div>
+          {/* Indicateurs : valeurs affichées uniquement après validation (cahier des charges §2.3) */}
+          <div className="figures figures--labels">
+            {INDICATORS.map((it, i) => (
+              <div className="figure reveal" key={it.label}>
+                <span className="figure__idx">R.{pad(i + 1)}</span>
+                {it.value ? (
+                  <span className="figure__num">{it.value}{it.unit ? <small>{it.unit}</small> : null}</span>
+                ) : null}
+                <p className="figure__label">{it.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -65,55 +61,50 @@ export default function HomePage() {
       <div className="verbs" aria-hidden="true">
         <div className="verbs__track">
           {[0, 1].flatMap((k) =>
-            ['Concevoir', 'Étudier', 'Réaliser', 'Diagnostiquer', 'Pérenniser'].map((v) => <span key={`${k}-${v}`}>{v}</span>),
+            ['Concevoir', 'Calculer', 'Contrôler', 'Diagnostiquer', 'Conseiller'].map((v) => <span key={`${k}-${v}`}>{v}</span>),
           )}
         </div>
       </div>
 
-      {/* ============ PL.01 AGENCE ============ */}
+      {/* ============ AGENCE + ENGAGEMENTS ============ */}
       <section className="section">
         <div className="wrap">
-          <p className="sheet-label"><b>PL. 01</b> L&apos;agence</p>
+          <p className="sheet-label"><b>{pl('agence')}</b> L&apos;agence</p>
           <div className="home-agency">
             <p className="agency__statement reveal">
-              ARDI du Patrimoine accompagne particuliers, promoteurs, entreprises et institutions pendant toute la vie d&apos;un
-              bâtiment. <span>De l&apos;étude de sol à la réception, puis bien au-delà.</span>
+              Notre engagement&nbsp;: contribuer à la qualité, à la sécurité, à la durabilité et à la valorisation des ouvrages.{' '}
+              <span>Une structure d&apos;ingénierie, d&apos;expertise et de conseil technique, au service des acteurs publics et privés.</span>
             </p>
             <figure className="home-agency__img reveal-mask">
-              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Plans d'exécution sur la table du bureau d'études" loading="lazy" />
+              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Plans et vérifications techniques au bureau d'études" loading="lazy" />
             </figure>
           </div>
           <div className="pledge-row">
-            {[
-              ['i.', 'Une qualité qui dure', 'Matériaux contrôlés, ouvrages pensés pour des décennies.'],
-              ['ii.', 'Un ingénieur référent', 'Un seul interlocuteur, du devis à la remise des clés.'],
-              ['iii.', 'Des délais tenus', 'Planning établi avant le premier coup de pioche.'],
-              ['iv.', 'Sécurité et fiabilité', 'Contrôles permanents et conformité vérifiée.'],
-            ].map(([n, t, d]) => (
-              <div className="reveal" key={n}>
-                <span className="pledge__n">{n}</span>
-                <h3 className="pledge__t">{t}</h3>
-                <p className="pledge__d">{d}</p>
+            {ENGAGEMENTS.map((e, i) => (
+              <div className="reveal" key={e.title}>
+                <span className="pledge__n">{ROMAN[i]}</span>
+                <h3 className="pledge__t">{e.title}</h3>
+                <p className="pledge__d">{e.text}</p>
               </div>
             ))}
           </div>
-          <p className="home-more"><TLink className="link-arrow" href="/agence">Découvrir l&apos;agence et notre méthode <ArrowRight /></TLink></p>
+          <p className="home-more"><TLink className="link-arrow" href="/agence">Découvrir l&apos;agence <ArrowRight /></TLink></p>
         </div>
       </section>
 
-      {/* ============ PL.02 EXPERTISES ============ */}
+      {/* ============ EXPERTISES ============ */}
       <section className="section dark-band on-dark">
         <div className="wrap">
           <div className="section-top">
             <div>
-              <p className="sheet-label"><b>PL. 02</b> Expertises</p>
-              <h2 className="h-section">Quatre pôles, un seul interlocuteur.</h2>
+              <p className="sheet-label"><b>{pl('expertises')}</b> Expertises</p>
+              <h2 className="h-section">Trois pôles d&apos;ingénierie, un seul interlocuteur technique.</h2>
             </div>
-            <p className="lede" style={{ maxWidth: '26em' }}>Du premier croquis à l&apos;entretien, nos pôles suivent le cycle de vie d&apos;un ouvrage.</p>
+            <p className="lede" style={{ maxWidth: '26em' }}>De la conception à l&apos;accompagnement technique de vos ouvrages.</p>
           </div>
-          <div className="poles">
+          <div className="poles poles--3">
             {POLES.map((p) => (
-              <TLink className="pole reveal" href={`/expertises#${p.id}`} key={p.id}>
+              <TLink className="pole reveal" href={poleHref(p.slug)} key={p.id}>
                 <span className="pole__img"><img src={p.image} alt="" loading="lazy" /></span>
                 <span className="svc__code">{p.code}</span>
                 <span className="pole__verb">{p.verb}</span>
@@ -126,15 +117,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============ PL.03 PROJETS ============ */}
+      {/* ============ MOYENS TECHNIQUES ============ */}
       <section className="section">
         <div className="wrap">
           <div className="section-top">
             <div>
-              <p className="sheet-label"><b>PL. 03</b> Projets</p>
-              <h2 className="h-section">Sur nos planches en ce moment.</h2>
+              <p className="sheet-label"><b>{pl('moyens')}</b> Moyens techniques</p>
+              <h2 className="h-section">Mesurer avant de conclure.</h2>
             </div>
-            <TLink className="link-arrow" href="/projets">Voir les {pad(projects.length)} projets du registre <ArrowRight /></TLink>
+            <TLink className="link-arrow" href="/moyens">Équipements, logiciels et méthode <ArrowRight /></TLink>
+          </div>
+          <div className="kit">
+            <div className="kit__col">
+              <p className="mono kit__title">Équipements d&apos;investigation</p>
+              <ul className="kit__list">
+                {EQUIPMENT.slice(0, 5).map((e, i) => (
+                  <li className="reveal" key={e.name}><span className="mono">E.{pad(i + 1)}</span><b>{e.name}</b><small>{e.use}</small></li>
+                ))}
+              </ul>
+            </div>
+            <div className="kit__col">
+              <p className="mono kit__title">Logiciels techniques</p>
+              <div className="zones">{SOFTWARE.slice(0, 5).map((s) => <span key={s}>{s}</span>)}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ RÉFÉRENCES ============ */}
+      <section className="section section--tight" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="section-top">
+            <div>
+              <p className="sheet-label"><b>{pl('projets')}</b> Références</p>
+              <h2 className="h-section">Des missions d&apos;études, de contrôle et de diagnostic.</h2>
+            </div>
+            <TLink className="link-arrow" href="/projets">Voir le registre des références <ArrowRight /></TLink>
           </div>
           <div className="feat-grid">
             {featured.map((p, i) => (
@@ -144,7 +162,7 @@ export default function HomePage() {
                   <span className="p-card__ref">{projectRef(p)}</span>
                 </div>
                 <div className="p-card__meta">
-                  <Status value={p.status} />
+                  <span className="mono" style={{ color: 'var(--gold-deep)' }}>{p.type}</span>
                   <span className="mono" style={{ color: 'var(--slate)' }}>{p.location || 'Bénin'}</span>
                 </div>
                 <h3 className="p-card__title">{p.title}</h3>
@@ -159,54 +177,56 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-top">
             <div>
-              <p className="sheet-label"><b>PL. 01.B</b> Méthode</p>
-              <h2 className="h-section">Cinq temps, toujours les mêmes.</h2>
+              <p className="sheet-label"><b>{pl('moyens')}.B</b> Méthode d&apos;intervention</p>
+              <h2 className="h-section">Six étapes, de l&apos;analyse du besoin aux recommandations.</h2>
             </div>
-            <TLink className="link-arrow" style={{ color: 'var(--white)' }} href="/agence">Notre façon de travailler <ArrowRight /></TLink>
+            <TLink className="link-arrow" style={{ color: 'var(--white)' }} href="/moyens">Notre méthode <ArrowRight /></TLink>
           </div>
-          <ol className="method">
-            {METHOD.map(([t, d], i) => (
-              <li className="step reveal" key={t}>
+          <ol className="method method--6">
+            {METHOD.map((m, i) => (
+              <li className="step reveal" key={m.title}>
                 <span className="step__n">{pad(i + 1)}</span>
-                <h3 className="step__t">{t}</h3>
-                <p className="step__d">{d}</p>
+                <h3 className="step__t">{m.title}</h3>
+                <p className="step__d">{m.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* ============ PL.04 ÉQUIPE ============ */}
+      {/* ============ ÉQUIPE ============ */}
       <section className="section">
         <div className="wrap team-split">
           <div>
-            <p className="sheet-label"><b>PL. 04</b> Équipe</p>
-            <h2 className="h-section" style={{ marginTop: '1.25rem' }}>Des ingénieurs qui vont sur le chantier.</h2>
+            <p className="sheet-label"><b>{pl('equipe')}</b> Équipe</p>
+            <h2 className="h-section" style={{ marginTop: '1.25rem' }}>Une direction, trois départements techniques.</h2>
             <p className="lede" style={{ marginTop: '1.25rem' }}>
-              Ingénieurs, architectes, conducteurs de travaux et diagnostiqueurs, sous le même toit et sur les mêmes dossiers.
+              Études et conception, contrôle et supervision, expertise et diagnostic&nbsp;: chaque mission est confiée au
+              département compétent.
             </p>
-            <p className="home-more"><TLink className="link-arrow" href="/equipe">Rencontrer l&apos;équipe <ArrowRight /></TLink></p>
+            <p className="home-more"><TLink className="link-arrow" href="/equipe">Voir l&apos;organisation <ArrowRight /></TLink></p>
           </div>
           <div className="team-strip">
-            {TEAM_STRIP.map((m) => (
-              <figure className="reveal" key={m.label}>
-                <Avatar kind={m.kind} />
-                <figcaption>{m.label}</figcaption>
+            <figure className="reveal"><Avatar kind="direction" /><figcaption>Direction générale</figcaption></figure>
+            {DEPARTMENTS.map((d) => (
+              <figure className="reveal" key={d.code}>
+                <Avatar kind={d.kind} />
+                <figcaption>Dép. {d.code}</figcaption>
               </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ============ PL.05 JOURNAL ============ */}
+      {/* ============ JOURNAL ============ */}
       <section className="section journal">
         <div className="wrap">
           <div className="section-top">
             <div>
-              <p className="sheet-label"><b>PL. 05</b> Journal</p>
-              <h2 className="h-section">Notes de chantier et conseils d&apos;ingénieurs.</h2>
+              <p className="sheet-label"><b>{pl('journal')}</b> Journal</p>
+              <h2 className="h-section">Actualités et publications techniques.</h2>
             </div>
-            <TLink className="link-arrow" href="/journal">Toutes les notes <ArrowRight /></TLink>
+            <TLink className="link-arrow" href="/journal">Toutes les publications <ArrowRight /></TLink>
           </div>
           <div className="notes-grid">
             {latest.map((n) => (
@@ -220,15 +240,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ============ PL.06 CONTACT ============ */}
+      {/* ============ CONTACT ============ */}
       <section className="brief">
         <div className="wrap brief__inner">
           <div>
-            <p className="mono">PL. 06 — Contact</p>
-            <h2>Envoyez-nous vos plans. Un ingénieur vous rappelle sous 24&nbsp;heures ouvrées.</h2>
+            <p className="mono">{pl('contact')} — Contact</p>
+            <h2>Un projet de construction, un bâtiment à inspecter, un ouvrage à diagnostiquer&nbsp;?</h2>
             <p><a href={telHref(company.phones[0])} className="brief__tel">{company.phones.join(' · ')}</a></p>
           </div>
-          <TLink className="btn btn--navy" href="/contact">Décrire mon projet <ArrowRight /></TLink>
+          <TLink className="btn btn--navy" href="/contact">Présenter mon besoin <ArrowRight /></TLink>
         </div>
       </section>
     </>

@@ -6,7 +6,8 @@ import TLink from './TLink';
 import ContactForm from './ContactForm';
 import { ArrowRight, Close, WhatsApp } from './Icons';
 import { SiteContext, type QuoteOptions, type SiteContextValue } from './site-context';
-import { HOME_SHEET, SHEETS, company, pad, sheetForPath, telHref, waNumber } from '@/lib/site';
+import { HOME_SHEET, SHEETS, SHEET_COUNT, company, pad, poleHref, sheetForPath, telHref, waNumber } from '@/lib/site';
+import { POLES } from '@/lib/poles';
 
 const NAV = [HOME_SHEET, ...SHEETS];
 
@@ -223,7 +224,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           </nav>
           <div className="header__actions">
             <button type="button" className="btn btn--navy btn--sm" onClick={() => openQuote()}>
-              Demander une étude <ArrowRight />
+              Demander une prestation <ArrowRight />
             </button>
             <button
               type="button"
@@ -250,7 +251,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           <a href={telHref(phone0)}>{company.phones.join(' · ')}</a>
           <a href={`mailto:${company.email}`}>{company.email}</a>
           <button type="button" className="btn btn--gold btn--block" onClick={() => openQuote()}>
-            Demander une étude <ArrowRight />
+            Demander une prestation <ArrowRight />
           </button>
         </div>
       </div>
@@ -261,7 +262,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       <footer className="footer">
         <div className="wrap">
           <div className="footer__top">
-            <p className="footer__claim">Ensemble, construisons <span>votre patrimoine.</span></p>
+            <p className="footer__claim">La précision technique, la rigueur et l&apos;expertise <span>au service de la durabilité des ouvrages.</span></p>
             <div>
               <h4>Planches</h4>
               <ul className="footer__links">
@@ -273,26 +274,28 @@ export default function SiteShell({ children }: { children: ReactNode }) {
             <div>
               <h4>Pôles</h4>
               <ul className="footer__links">
-                <li><TLink href="/expertises#pole-a">A — Études &amp; ingénierie</TLink></li>
-                <li><TLink href="/expertises#pole-b">B — Construction &amp; travaux</TLink></li>
-                <li><TLink href="/expertises#pole-c">C — Expertise &amp; diagnostic</TLink></li>
-                <li><TLink href="/expertises#pole-d">D — Gestion du patrimoine</TLink></li>
+                {POLES.map((p) => (
+                  <li key={p.id}><TLink href={poleHref(p.slug)}>{p.code} — {p.short}</TLink></li>
+                ))}
+                <li><TLink href="/moyens">Moyens techniques</TLink></li>
               </ul>
             </div>
           </div>
           <div className="cartouche">
             <div className="cartouche__logo"><img src="/images/logo-white-mark.png" alt="ARDI du Patrimoine" loading="lazy" /></div>
             <dl><dt>Maître d&apos;ouvrage</dt><dd>Vous</dd></dl>
-            <dl><dt>Objet</dt><dd>Votre patrimoine</dd></dl>
+            <dl><dt>Objet</dt><dd>Vos ouvrages</dd></dl>
             <dl><dt>Planche</dt><dd>{current.title}</dd></dl>
             <dl className="cartouche__last"><dt>Indice</dt><dd>A</dd></dl>
             <dl className="cartouche__wide bottom"><dt>Siège</dt><dd>{company.address}</dd></dl>
             <dl className="bottom"><dt>Téléphone</dt><dd><a href={telHref(phone0)}>{phone0}</a></dd></dl>
-            <dl className="bottom cartouche__last"><dt>Date · Feuille</dt><dd>{today || '—'} · {current.n}/06</dd></dl>
+            <dl className="bottom cartouche__last"><dt>Date · Feuille</dt><dd>{today || '—'} · {current.n}/{SHEET_COUNT}</dd></dl>
           </div>
           <div className="footer__legal">
-            <span>© {new Date().getFullYear()} ARDI du Patrimoine — Concevoir · Étudier · Réaliser</span>
-            <span><a href={`mailto:${company.email}`}>{company.email}</a></span>
+            <span>© {new Date().getFullYear()} ARDI du Patrimoine — Ingénierie · Expertise · Conseil</span>
+            <span>
+              <a href={`mailto:${company.email}`}>{company.email}</a> · <TLink href="/mentions-legales">Mentions légales &amp; confidentialité</TLink>
+            </span>
           </div>
         </div>
       </footer>
@@ -301,7 +304,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         <WhatsApp /><i aria-hidden="true" /><span>WhatsApp</span>
       </a>
 
-      {/* ============ DIALOGUE « DEMANDER UNE ÉTUDE » ============ */}
+      {/* ============ DIALOGUE « DEMANDER UNE PRESTATION » ============ */}
       <div
         className={`overlay${quote.open ? ' is-open' : ''}`}
         aria-hidden={!quote.open}
@@ -311,11 +314,11 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           <div className="dialog__head">
             <div>
               <p className="mono" style={{ color: 'var(--gold-deep)' }}>Sans engagement · Réponse sous 24 h</p>
-              <h2 id="quoteTitle">Demander une étude</h2>
+              <h2 id="quoteTitle">Demander une prestation</h2>
             </div>
             <button type="button" className="close" aria-label="Fermer" onClick={closeQuote}><i><Close /></i></button>
           </div>
-          <p>Quelques lignes suffisent. Un ingénieur vous rappelle pour préciser le besoin.</p>
+          <p>Présentez-nous votre besoin : notre équipe l&apos;étudie et vous oriente vers la prestation adaptée.</p>
           <ContactForm variant="dialog" service={quote.service} subject={quote.subject ?? ''} resetKey={quote.key} />
         </div>
       </div>
