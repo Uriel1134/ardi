@@ -33,7 +33,8 @@ export default async function ProjectPage({ params }: Params) {
   const p = projects[i];
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];
-  const gallery = p.gallery ?? [];
+  // La couverture est déjà affichée en tête de fiche : on ne la répète pas dans les planches.
+  const gallery = (p.gallery ?? []).filter((g) => g.url !== p.coverImage);
   const ref = projectRef(p);
 
   return (

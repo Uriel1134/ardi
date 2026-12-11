@@ -56,8 +56,8 @@ export default function MentionsLegalesPage() {
             vous répondre. Elles ne sont ni vendues ni cédées à des tiers.
           </p>
           <p>
-            Le formulaire prépare votre message, que vous transmettez vous-même par WhatsApp ou par courrier électronique.
-            Les conditions de ces services s&apos;appliquent alors à la transmission.
+            Le formulaire prépare votre message et l&apos;ouvre dans WhatsApp : c&apos;est vous qui l&apos;envoyez à ARDI du
+            Patrimoine. Le site ne conserve aucune donnée. Les conditions de WhatsApp s&apos;appliquent à la transmission.
           </p>
           <p>
             Vous pouvez demander à consulter, corriger ou supprimer les informations vous concernant en écrivant à{' '}

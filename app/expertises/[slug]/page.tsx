@@ -35,7 +35,7 @@ export default async function PolePage({ params }: Params) {
   const p = POLES[i];
   const prev = POLES[(i - 1 + POLES.length) % POLES.length];
   const next = POLES[(i + 1) % POLES.length];
-  const refs = projects.filter((x) => REF_TYPES[p.id]?.includes(x.type)).slice(0, 3);
+  const refs = projects.filter((x) => REF_TYPES[p.id]?.includes(x.type));
   const total = p.groups.reduce((s, g) => s + g.items.length, 0);
 
   return (
@@ -126,7 +126,7 @@ export default async function PolePage({ params }: Params) {
               </div>
               <TLink className="link-arrow" href="/projets">Toutes les références <ArrowRight /></TLink>
             </div>
-            <div className="notes-grid">
+            <div className="notes-grid notes-grid--all">
               {refs.map((r) => (
                 <TLink className="ar-card reveal" href={projectHref(r)} key={r.id}>
                   <div className="ar-card__img"><img src={r.coverImage || FALLBACK_IMG} alt="" loading="lazy" /></div>

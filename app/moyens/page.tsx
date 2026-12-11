@@ -3,13 +3,14 @@ import SheetHead from '@/components/SheetHead';
 import SheetNav from '@/components/SheetNav';
 import QuoteButton from '@/components/QuoteButton';
 import { ArrowRight } from '@/components/Icons';
-import { EQUIPMENT, METHOD, SOFTWARE } from '@/lib/poles';
+import SoftwareLogos from '@/components/SoftwareLogos';
+import { EQUIPMENT, METHOD, SOFTWARE_NOTE } from '@/lib/poles';
 import { pad, sheet } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Moyens techniques — essais non destructifs, géoradar, logiciels',
   description:
-    "Équipements d'investigation et de diagnostic (géoradar, ultrasons, scléromètre, pachomètre), logiciels techniques et méthode d'intervention d'ARDI du Patrimoine.",
+    "Équipements d'investigation et de diagnostic (géoradars, détecteur de réseaux, ultrasons, scléromètre, profoscope, caméra thermique), logiciels techniques et méthode d'intervention d'ARDI du Patrimoine.",
 };
 
 export default function MoyensPage() {
@@ -21,7 +22,7 @@ export default function MoyensPage() {
         title={<>Des mesures <em>avant les conclusions.</em></>}
         lede="Nos diagnostics et contrôles s'appuient sur des équipements d'investigation, des logiciels de conception et de calcul, et une méthode d'intervention documentée."
         strip={[
-          { label: 'Équipements', value: `${pad(EQUIPMENT.length)} familles` },
+          { label: 'Équipements', value: `${pad(EQUIPMENT.length)} appareils` },
           { label: 'Logiciels', value: 'Conception & calcul' },
           { label: 'Méthode', value: `${METHOD.length} étapes` },
           { label: 'Restitution', value: 'Rapport technique' },
@@ -36,12 +37,15 @@ export default function MoyensPage() {
               <h2 className="h-section">Voir ce que l&apos;œil ne voit pas.</h2>
             </div>
             <p className="lede" style={{ maxWidth: '28em' }}>
-              Matériels détenus par ARDI ou mobilisés dans le cadre de partenariats opérationnels, selon la nature de la mission.
+              Le parc d’appareils d’ARDI du Patrimoine pour les investigations non destructives, la détection des réseaux et le diagnostic des ouvrages.
             </p>
           </div>
           <div className="equip">
             {EQUIPMENT.map((e, i) => (
               <article className="equip__item reveal" key={e.name}>
+                <figure className="equip__img">
+                  <img src={e.image} alt={e.name} width={600} height={450} loading="lazy" decoding="async" />
+                </figure>
                 <span className="equip__n">E.{pad(i + 1)}</span>
                 <h3 className="equip__t">{e.name}</h3>
                 <p className="equip__d">{e.use}</p>
@@ -63,11 +67,8 @@ export default function MoyensPage() {
             <h2 className="h-section" style={{ marginTop: '1.25rem' }}>Concevoir, modéliser, calculer.</h2>
           </div>
           <div>
-            <ul className="soft">
-              {SOFTWARE.map((s, i) => (
-                <li className="reveal" key={s}><span className="mono">L.{pad(i + 1)}</span>{s}</li>
-              ))}
-            </ul>
+            <SoftwareLogos />
+            <p className="softlogos__note">{SOFTWARE_NOTE}.</p>
           </div>
         </div>
       </section>

@@ -1,9 +1,10 @@
 import Lens from '@/components/Lens';
-import Avatar from '@/components/Avatar';
+import Portrait from '@/components/Portrait';
 import TLink from '@/components/TLink';
 import QuoteButton from '@/components/QuoteButton';
 import { ArrowRight } from '@/components/Icons';
-import { DEPARTMENTS, ENGAGEMENTS, EQUIPMENT, INDICATORS, METHOD, POLES, SOFTWARE } from '@/lib/poles';
+import { DEPARTMENTS, DIRECTION, ENGAGEMENTS, EQUIPMENT, INDICATORS, METHOD, POLES } from '@/lib/poles';
+import SoftwareLogos from '@/components/SoftwareLogos';
 import { FALLBACK_IMG, articleHref, company, news, pad, poleHref, projectHref, projectRef, projects, sheet, telHref } from '@/lib/site';
 
 const ROMAN = ['i.', 'ii.', 'iii.', 'iv.'];
@@ -11,6 +12,9 @@ const ROMAN = ['i.', 'ii.', 'iii.', 'iv.'];
 export default function HomePage() {
   const featured = projects.slice(0, 3);
   const latest = news.slice(0, 3);
+  // Images déjà visibles sur l'accueil : un fond de pôle ne doit pas les répéter.
+  const AGENCY_IMG = '/images/projets/villa-r1-sekandji.jpg';
+  const shown = new Set<string | undefined>([AGENCY_IMG, ...featured.map((p) => p.coverImage), ...latest.map((n) => n.image)]);
   const pl = (id: Parameters<typeof sheet>[0]) => `PL. ${sheet(id).n}`;
 
   return (
@@ -76,7 +80,7 @@ export default function HomePage() {
               <span>Une structure d&apos;ingénierie, d&apos;expertise et de conseil technique, au service des acteurs publics et privés.</span>
             </p>
             <figure className="home-agency__img reveal-mask">
-              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Plans et vérifications techniques au bureau d'études" loading="lazy" />
+              <img src={AGENCY_IMG} alt="Perspective d'une villa R+1 conçue par ARDI du Patrimoine à Sékandji" loading="lazy" />
             </figure>
           </div>
           <div className="pledge-row">
@@ -105,7 +109,7 @@ export default function HomePage() {
           <div className="poles poles--3">
             {POLES.map((p) => (
               <TLink className="pole reveal" href={poleHref(p.slug)} key={p.id}>
-                <span className="pole__img"><img src={p.image} alt="" loading="lazy" /></span>
+                {shown.has(p.image) ? null : <span className="pole__img"><img src={p.image} alt="" loading="lazy" /></span>}
                 <span className="svc__code">{p.code}</span>
                 <span className="pole__verb">{p.verb}</span>
                 <span className="pole__t">{p.title}</span>
@@ -131,14 +135,14 @@ export default function HomePage() {
             <div className="kit__col">
               <p className="mono kit__title">Équipements d&apos;investigation</p>
               <ul className="kit__list">
-                {EQUIPMENT.slice(0, 5).map((e, i) => (
+                {[0, 3, 5, 6, 9].map((i) => EQUIPMENT[i]).map((e, i) => (
                   <li className="reveal" key={e.name}><span className="mono">E.{pad(i + 1)}</span><b>{e.name}</b><small>{e.use}</small></li>
                 ))}
               </ul>
             </div>
             <div className="kit__col">
               <p className="mono kit__title">Logiciels techniques</p>
-              <div className="zones">{SOFTWARE.slice(0, 5).map((s) => <span key={s}>{s}</span>)}</div>
+              <SoftwareLogos className="softlogos--kit" />
             </div>
           </div>
         </div>
@@ -207,11 +211,14 @@ export default function HomePage() {
             <p className="home-more"><TLink className="link-arrow" href="/equipe">Voir l&apos;organisation <ArrowRight /></TLink></p>
           </div>
           <div className="team-strip">
-            <figure className="reveal"><Avatar kind="direction" /><figcaption>Direction générale</figcaption></figure>
+            <figure className="reveal">
+              <Portrait person={DIRECTION} code="DG" />
+              <figcaption>{DIRECTION.name}<span>Directeur général</span></figcaption>
+            </figure>
             {DEPARTMENTS.map((d) => (
               <figure className="reveal" key={d.code}>
-                <Avatar kind={d.kind} />
-                <figcaption>Dép. {d.code}</figcaption>
+                <Portrait person={d.lead} code={`D.${d.code}`} />
+                <figcaption>{d.lead.name}<span>Dép. {d.code}</span></figcaption>
               </figure>
             ))}
           </div>

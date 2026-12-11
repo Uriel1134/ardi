@@ -79,6 +79,7 @@ export default function Registry({ projects }: { projects: Project[] }) {
         <div className="tabs" role="tablist" aria-label="Type d'intervention">
           {TABS.map((t) => {
             const n = t.type === 'Tous' ? projects.length : projects.filter((p) => p.type === t.type).length;
+            if (n === 0) return null; // pas d'onglet vide
             return (
               <button
                 key={t.type}

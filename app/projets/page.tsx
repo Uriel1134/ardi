@@ -25,7 +25,7 @@ export default function ProjetsPage() {
           { label: 'Études & conception', value: count(INTERVENTION_TYPES[0]) },
           { label: 'Contrôle & supervision', value: count(INTERVENTION_TYPES[1]) },
           { label: 'Expertise & diagnostic', value: count(INTERVENTION_TYPES[2]) },
-          { label: 'Investigations & essais', value: count(INTERVENTION_TYPES[3]) },
+          { label: 'Total des références', value: pad(projects.length) },
         ]}
       />
 

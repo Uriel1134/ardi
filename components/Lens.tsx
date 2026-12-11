@@ -68,7 +68,7 @@ export default function Lens() {
     <figure className="hero__figure">
       <div className="dim dim--h" aria-hidden="true"><span>24,60</span></div>
       <div className="dim dim--v" aria-hidden="true"><span>13,85</span></div>
-      <div className="lens" ref={ref} role="img" aria-label="Résidence R+3, Haie Vive : vue en plan et vue réelle de l'ouvrage" style={{ '--x': '50%', '--y': '50%' } as CSSProperties}>
+      <div className="lens" ref={ref} role="img" aria-label="Du plan à l'ouvrage : vue en plan et vue réelle d'un bâtiment" style={{ '--x': '50%', '--y': '50%' } as CSSProperties}>
         <img className="lens__plan" src={IMG} alt="" />
         <div className="lens__grid" />
         <img className="lens__real" src={IMG} alt="" />
@@ -77,7 +77,7 @@ export default function Lens() {
         <span className="lens__coords" ref={coordsRef}>X 000 · Y 000</span>
       </div>
       <figcaption>
-        <span><b>Fig. 01</b> — Résidence R+3, Haie Vive · études de structure</span>
+        <span><b>Fig. 01</b> — Du plan à l'ouvrage · études de structure</span>
         <span>Survolez l&apos;image</span>
       </figcaption>
     </figure>

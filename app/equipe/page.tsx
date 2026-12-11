@@ -1,10 +1,25 @@
 import type { Metadata } from 'next';
 import SheetHead from '@/components/SheetHead';
 import SheetNav from '@/components/SheetNav';
-import Avatar from '@/components/Avatar';
+import Portrait from '@/components/Portrait';
 import { ArrowRight } from '@/components/Icons';
-import { DEPARTMENTS } from '@/lib/poles';
-import { company, sheet } from '@/lib/site';
+import { DEPARTMENTS, DIRECTION } from '@/lib/poles';
+import { sheet, waNumber } from '@/lib/site';
+
+// Candidature : message WhatsApp pré-rempli ; le candidat y joint son CV.
+const JOB_WA = `https://wa.me/${waNumber()}?text=${encodeURIComponent(
+  [
+    'Bonjour ARDI du Patrimoine,',
+    '',
+    'Je souhaite vous adresser une candidature (emploi / stage).',
+    '',
+    '*Nom et prénom :* ',
+    '*Poste ou domaine visé :* ',
+    '*Département :* Études & conception / Contrôle & supervision / Expertise & diagnostic',
+    '',
+    'Vous trouverez mon CV en pièce jointe.',
+  ].join('\n'),
+)}`;
 
 export const metadata: Metadata = {
   title: 'Équipe — organisation et départements techniques',
@@ -39,10 +54,11 @@ export default function EquipePage() {
         <div className="wrap">
           <div className="org">
             <article className="org__top reveal">
-              <div className="org__avatar"><Avatar kind="direction" /></div>
+              <div className="org__avatar"><Portrait person={DIRECTION} code="DG" /></div>
               <div>
                 <p className="member__unit">Direction générale</p>
-                <h2 className="member__role">Pilotage technique et coordination des départements</h2>
+                <h2 className="member__role">{DIRECTION.name}</h2>
+                <p className="member__title">{DIRECTION.role}</p>
                 <p className="member__bio">Définit les orientations, garantit la qualité des livrables et coordonne les missions.</p>
               </div>
             </article>
@@ -50,9 +66,10 @@ export default function EquipePage() {
             <div className="org__deps">
               {DEPARTMENTS.map((d) => (
                 <article className="org__dep reveal" key={d.code}>
-                  <div className="org__avatar"><Avatar kind={d.kind} /></div>
+                  <div className="org__avatar"><Portrait person={d.lead} code={`D.${d.code}`} /></div>
                   <p className="member__unit">Département {d.code}</p>
-                  <h2 className="member__role">{d.title.replace('Département ', '')}</h2>
+                  <h2 className="member__role">{d.lead.name}</h2>
+                  <p className="member__title">{d.lead.role}</p>
                   <ul className="org__tasks">
                     {d.tasks.map((t) => <li key={t}>{t}</li>)}
                   </ul>
@@ -91,11 +108,11 @@ export default function EquipePage() {
               <h2>Ingénieur, technicien, dessinateur-projeteur&nbsp;? Parlons-en.</h2>
               <p>
                 Nous recevons volontiers les candidatures spontanées et les demandes de stage dans nos trois départements.
-                Joignez votre CV et quelques mots sur votre parcours.
+                Écrivez-nous sur WhatsApp : le message est prêt, complétez-le et joignez votre CV.
               </p>
             </div>
-            <a className="btn btn--gold" href={`mailto:${company.email}?subject=${encodeURIComponent('Candidature spontanée')}`}>
-              Envoyer une candidature <ArrowRight />
+            <a className="btn btn--gold" href={JOB_WA} target="_blank" rel="noopener">
+              Envoyer ma candidature sur WhatsApp <ArrowRight />
             </a>
           </div>
         </div>

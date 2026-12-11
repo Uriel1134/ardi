@@ -87,7 +87,7 @@ export const POLES: Pole[] = [
     teaser: 'Conformité des travaux, suivi de chantier, coordination, réception des ouvrages.',
     desc: 'ARDI accompagne les maîtres d’ouvrage dans le contrôle technique et le suivi de leurs projets, afin de s’assurer de la conformité des travaux aux plans, prescriptions techniques et exigences contractuelles.',
     cta: 'Demander une mission de contrôle',
-    image: img('photo-1541888946425-d0fbb1861564'),
+    image: '/images/journal/visite-supervision.jpg',
     groups: [
       {
         title: 'Contrôle de conformité',
@@ -127,7 +127,7 @@ export const POLES: Pole[] = [
     teaser: 'Inspection, diagnostic structurel, pathologies, essais non destructifs, géoradar.',
     desc: 'ARDI réalise des missions d’inspection, d’expertise et de diagnostic technique destinées à identifier les désordres, évaluer l’état des ouvrages et proposer des solutions correctives adaptées. Nous mobilisons pour cela des équipements et méthodes d’investigation qui contribuent à l’évaluation de l’état des matériaux, des structures et des ouvrages existants.',
     cta: 'Demander une expertise',
-    image: img('photo-1581092160607-ee22621dd758'),
+    image: '/images/poles/expertise-diagnostic.jpg',
     groups: [
       {
         title: 'Expertise et diagnostic',
@@ -163,7 +163,7 @@ export const POLES: Pole[] = [
         ],
       },
     ],
-    means: ['Géoradar', 'Appareil à ultrasons', 'Scléromètre', 'Pachomètre / profoscope', 'Équipements de contrôle de la corrosion et de la carbonatation'],
+    means: ['Géoradars (GPR)', 'Détecteur électromagnétique de réseaux', 'Pundit PL-200PE (ultrasons)', 'Scléromètre Schmidt', 'Profoscope', 'Caméra thermique'],
     deliverables: ['Rapport d’inspection', 'Rapport de diagnostic ou d’expertise', 'Rapport d’essais', 'Préconisations de réparation'],
     audience: 'Banques, institutions, gestionnaires immobiliers et propriétaires qui doivent connaître l’état réel d’un ouvrage avant d’agir.',
   },
@@ -201,17 +201,36 @@ export const VALUES = [
 /* ------------------------------------------------------------------ */
 /* Moyens techniques (§4)                                              */
 /* ------------------------------------------------------------------ */
-export const EQUIPMENT = [
-  { name: 'Géoradar', use: 'Détection des réseaux et investigations dans les ouvrages.' },
-  { name: 'Appareil à ultrasons', use: 'Auscultation du béton.' },
-  { name: 'Scléromètre', use: 'Évaluation de la dureté superficielle du béton.' },
-  { name: 'Pachomètre / profoscope', use: 'Localisation des armatures et mesure de leur enrobage.' },
-  { name: 'Contrôle de la corrosion et de la carbonatation', use: 'Évaluation de l’état des armatures et du béton d’enrobage.' },
-  { name: 'Instruments de mesure et de relevé', use: 'Relevés dimensionnels et constats sur site.' },
-  { name: 'Drones et prises de vues techniques', use: 'Inspection des toitures, façades et zones difficiles d’accès, selon disponibilité.' },
+/** Équipements d'investigation (liste et photos transmises par ARDI, décembre 2026) */
+export type Equipment = { name: string; use: string; image: string };
+const eq = (f: string) => `/images/equipements/${f}.jpg`;
+
+export const EQUIPMENT: Equipment[] = [
+  { name: 'Géoradar Utility Scan GS8000', use: 'Détection des structures enterrées, réseaux et canalisations, avec cartographie des résultats sur tablette.', image: eq('georadar-gs8000') },
+  { name: 'Géoradar Utility Scan', use: 'Repérage des réseaux, ouvrages en béton, cavités éventuelles et anomalies souterraines.', image: eq('georadar-utility-scan') },
+  { name: 'Géoradar structure', use: 'Investigation des ouvrages en béton et détection des éléments noyés dans la structure.', image: eq('georadar-structure') },
+  { name: 'Détecteur électromagnétique VLoc3-5000 (Vivax)', use: 'Repérage et suivi des réseaux conducteurs : métalliques, électriques ou de télécommunication.', image: eq('detecteur-vloc3') },
+  { name: 'Caméra d’inspection Tubicam', use: 'Reconnaissance et inspection visuelle pour l’examen des ouvrages accessibles.', image: eq('tubicam') },
+  { name: 'Profoscope', use: 'Détection et cartographie des armatures : position, enrobage et estimation du diamètre des barres.', image: eq('profoscope') },
+  { name: 'Pundit PL-200PE', use: 'Auscultation non destructive du béton par ultrasons : homogénéité et caractéristiques du matériau.', image: eq('pundit-pl200pe') },
+  { name: 'Scléromètre Schmidt', use: 'Mesure de la dureté superficielle du béton par indice de rebond.', image: eq('sclerometre-schmidt') },
+  { name: 'Pied à coulisse à vernier', use: 'Mesure précise du diamètre des barres d’acier apparentes et accessibles.', image: eq('pied-a-coulisse') },
+  { name: 'Caméra thermique', use: 'Thermographie infrarouge sans contact : les variations de température des surfaces sont restituées en thermogrammes.', image: eq('camera-thermique') },
 ];
 
-export const SOFTWARE = ['AutoCAD', 'Revit', 'Civil 3D', 'Robot Structural Analysis', 'Archicad', 'Logiciels de modélisation et de calcul adaptés aux missions'];
+/**
+ * Logiciels techniques. `logo` = logo officiel de l'éditeur (public/images/logiciels).
+ * Sans logo produit disponible, on affiche le logo de l'éditeur suivi du nom (`vendor`).
+ */
+export type Software = { name: string; logo?: string; vendor?: string };
+export const SOFTWARE: Software[] = [
+  { name: 'AutoCAD', logo: '/images/logiciels/autocad.svg' },
+  { name: 'Revit', logo: '/images/logiciels/revit.svg' },
+  { name: 'Civil 3D', vendor: '/images/logiciels/autodesk.svg' },
+  { name: 'Robot Structural Analysis', vendor: '/images/logiciels/autodesk.svg' },
+  { name: 'Archicad', logo: '/images/logiciels/archicad.svg' },
+];
+export const SOFTWARE_NOTE = 'Logiciels de modélisation et de calcul adaptés aux missions';
 
 /** Méthode d'intervention (§4 — 5.3) */
 export const METHOD = [
@@ -226,23 +245,34 @@ export const METHOD = [
 /* ------------------------------------------------------------------ */
 /* Organigramme (§6)                                                   */
 /* ------------------------------------------------------------------ */
+export type Person = { name: string; role: string; photo: string };
+
+export const DIRECTION: Person = {
+  name: 'Rouch’dan EHOUMI',
+  role: 'Directeur général',
+  photo: '/images/equipe/direction.jpg',
+};
+
 export const DEPARTMENTS = [
   {
     code: '01',
     kind: 'etudes' as const,
     title: 'Département Études techniques et conception',
+    lead: { name: 'Sènadé Antoine AGUINNIN', role: 'Responsable Études techniques et conception', photo: '/images/equipe/etudes.jpg' },
     tasks: ['Études architecturales', 'Études de structures', 'Calcul et dimensionnement', 'Plans techniques et d’exécution', 'Métrés et estimations'],
   },
   {
     code: '02',
     kind: 'controle' as const,
     title: 'Département Contrôle et supervision',
+    lead: { name: 'Romulus GNAHOUI', role: 'Responsable Contrôle et supervision', photo: '/images/equipe/controle.jpg' },
     tasks: ['Contrôle technique des travaux', 'Suivi et supervision des chantiers', 'Coordination technique', 'Rapports et comptes rendus'],
   },
   {
     code: '03',
     kind: 'diagnostic' as const,
     title: 'Département Expertise et diagnostic',
+    lead: { name: 'Melkior ADJAKPON', role: 'Responsable Expertise et diagnostic', photo: '/images/equipe/diagnostic.jpg' },
     tasks: ['Inspection des bâtiments', 'Diagnostic structurel', 'Diagnostic des pathologies', 'Investigations et essais techniques', 'Rapports d’expertise'],
   },
 ];

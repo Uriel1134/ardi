@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type DragEvent, type FormEvent } from 'react';
-import { ArrowRight, Upload } from './Icons';
+import { useEffect, useState, type FormEvent } from 'react';
+import { ArrowRight } from './Icons';
 import { useSite } from './site-context';
 import { SERVICE_OPTIONS } from '@/lib/poles';
-import { submitRequest, type QuoteRequest, type SubmitResult } from '@/lib/requests';
+import { whatsappRequestUrl, type QuoteRequest } from '@/lib/requests';
 
 interface Props {
   variant: 'page' | 'dialog';
@@ -16,19 +16,9 @@ interface Props {
   resetKey?: number;
 }
 
-const DROP_DEFAULT = (
-  <>
-    <b>Joindre des plans, photographies ou documents techniques</b> — PDF, DWG, JPG, 20 Mo max.
-  </>
-);
-
 export default function ContactForm({ variant, service, subject, resetKey }: Props) {
   const { toast } = useSite();
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [sending, setSending] = useState(false);
-  const [done, setDone] = useState<{ name: string; summary: string; result: SubmitResult } | null>(null);
-  const [file, setFile] = useState<File | null>(null);
-  const [over, setOver] = useState(false);
+  const [done, setDone] = useState<{ name: string; summary: string; url: string } | null>(null);
   const [serviceValue, setServiceValue] = useState(service || SERVICE_OPTIONS[0].value);
   const [message, setMessage] = useState('');
 
@@ -46,17 +36,7 @@ export default function ContactForm({ variant, service, subject, resetKey }: Pro
     setMessage(context ? `${context}\n\n` : '');
   }, [service, subject, resetKey, variant]);
 
-  const onDrop = (e: DragEvent<HTMLLabelElement>) => {
-    e.preventDefault();
-    setOver(false);
-    const f = e.dataTransfer?.files?.[0];
-    if (f && fileRef.current) {
-      fileRef.current.files = e.dataTransfer.files;
-      setFile(f);
-    }
-  };
-
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.checkValidity()) {
@@ -76,44 +56,29 @@ export default function ContactForm({ variant, service, subject, resetKey }: Pro
       service: serviceValue,
       subject: `${serviceValue} — ${location}`,
       message: message.trim(),
-      attachment: file?.name ?? null,
     };
-    setSending(true);
-    try {
-      const result = await submitRequest(req);
-      setDone({ name: req.name.split(' ')[0], summary: req.subject, result });
-      form.reset();
-      setFile(null);
-      setMessage('');
-    } catch {
-      toast("L'envoi a échoué. Réessayez ou appelez-nous directement.", true);
-    } finally {
-      setSending(false);
-    }
+    const url = whatsappRequestUrl(req);
+    // Ouverture directe de WhatsApp, dans le geste du clic (sinon le navigateur la bloque).
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    setDone({ name: req.name.split(' ')[0], summary: req.subject, url });
+    form.reset();
+    setMessage('');
   }
 
   if (done) {
-    const stored = done.result.mode === 'stored';
     return (
       <div className="form-done is-on" role="status">
-        <p className="mono">{stored ? 'Demande enregistrée' : 'Demande prête'}</p>
-        <h3>
-          {stored
-            ? `Merci ${done.name}, notre équipe étudie votre demande.`
-            : `Merci ${done.name}, il reste une étape : choisissez comment nous l'envoyer.`}
-        </h3>
+        <p className="mono">Dernière étape dans WhatsApp</p>
+        <h3>Merci {done.name}, appuyez sur « envoyer » dans WhatsApp.</h3>
         <p>
-          Votre demande «&nbsp;{done.summary}&nbsp;» est rédigée.{' '}
-          {stored
-            ? "Pour aller plus vite, vous pouvez aussi nous l'envoyer sur WhatsApp."
-            : 'Elle s’ouvrira déjà remplie dans WhatsApp ou dans votre messagerie : il suffit de l’envoyer. Pensez à y joindre vos documents.'}
+          Votre demande «&nbsp;{done.summary}&nbsp;» est déjà écrite dans la conversation avec ARDI du Patrimoine.
+          Vous pouvez y joindre vos plans, photographies ou documents. Si WhatsApp ne s’est pas ouvert, utilisez le bouton
+          ci-dessous.
         </p>
         <div className="actions">
-          <a className="btn btn--navy" target="_blank" rel="noopener" href={done.result.whatsappUrl}>
-            Envoyer sur WhatsApp <ArrowRight />
-          </a>
-          <a className="btn btn--line" href={done.result.mailtoUrl}>
-            Envoyer par e-mail
+          <a className="btn btn--navy" target="_blank" rel="noopener" href={done.url}>
+            Ouvrir WhatsApp <ArrowRight />
           </a>
           <button type="button" className="link-arrow" onClick={() => setDone(null)}>
             Nouvelle demande
@@ -185,38 +150,14 @@ export default function ContactForm({ variant, service, subject, resetKey }: Pro
             placeholder="Nature de l’ouvrage, désordres constatés, étape du projet, délai souhaité…"
           />
         </div>
-        {isPage ? (
-          <div className="f f--full">
-            <span className="mono" style={{ fontSize: '.7rem', color: 'var(--slate)' }}>Documents</span>
-            <label
-              className={`drop${over ? ' is-over' : ''}`}
-              onDragEnter={(e) => { e.preventDefault(); setOver(true); }}
-              onDragOver={(e) => { e.preventDefault(); setOver(true); }}
-              onDragLeave={() => setOver(false)}
-              onDrop={onDrop}
-            >
-              <Upload />
-              <span>
-                {file ? (
-                  <>
-                    <b>{file.name}</b> — {(file.size / 1048576).toFixed(1).replace('.', ',')} Mo
-                  </>
-                ) : (
-                  DROP_DEFAULT
-                )}
-              </span>
-              <input ref={fileRef} type="file" name="attachment" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-            </label>
-          </div>
-        ) : null}
       </div>
       <div className="form-foot">
         <small>
-          Vos informations servent uniquement à traiter votre demande.{' '}
+          Votre demande s’ouvre dans WhatsApp, prête à être envoyée : vous pourrez y joindre vos documents.{' '}
           <a href="/mentions-legales#donnees" style={{ textDecoration: 'underline' }}>Confidentialité</a>
         </small>
-        <button type="submit" className="btn btn--gold" disabled={sending}>
-          {sending ? 'Préparation…' : isPage ? 'Envoyer ma demande' : 'Envoyer'} {!sending && <ArrowRight />}
+        <button type="submit" className="btn btn--gold">
+          {isPage ? 'Envoyer ma demande sur WhatsApp' : 'Envoyer sur WhatsApp'} <ArrowRight />
         </button>
       </div>
     </form>
